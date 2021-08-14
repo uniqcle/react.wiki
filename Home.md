@@ -9,6 +9,27 @@ npm start
 ```
 
 ```js
+import React from 'react';
+import ReactDOM from 'react-dom';
+import App from './App';
+ 
+
+ReactDOM.render(
+
+  <App />, 
+ 
+  
+  // React.createElement('button', {
+  //   disabled: false, 
+  //   onClick: ()=> console.log( 'console...')
+  // }, 'Click me...'), 
+   
+  document.getElementById('root')
+);
+```
+
+
+```js
 import React, {useState} from 'react'; 
 
 function App() {
