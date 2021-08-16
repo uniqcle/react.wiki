@@ -247,3 +247,15 @@ function App() {
 
 export default App;
 ```
+
+```js
+//Insert styles inline
+<div className = "card" style={{width:'50%'}}>
+//or
+const style = {width:'50%'}
+...
+return(
+            <div className = "card" style={style}>
+...
+
+```
