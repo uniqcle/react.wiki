@@ -1,4 +1,6 @@
 ```js
+import React, {useState} from 'react'; 
+
 function App() {
 
   const [likes, setLike ] = useState(1); 
