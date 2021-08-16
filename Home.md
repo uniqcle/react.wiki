@@ -8,6 +8,34 @@ cd my-app
 npm start
 ```
 
+<details>
+<summary>Template React App</summary>
+
+```/public/index.html```
+```html
+...
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+   </body>
+...
+```
+
+```/src/index.js```
+```js
+import React from 'react';
+import {render} from 'react-dom'; 
+import App from './components/App'
+
+render( <App/>, document.getElementById('root')); 
+```
+
+
+
+
+</details>
+
+
 ```js
 import React from 'react';
 import ReactDOM from 'react-dom';
