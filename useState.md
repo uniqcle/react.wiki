@@ -1,3 +1,43 @@
+### ```setState```
+```js
+import React, {Component} from 'react';
+
+class Article extends Component{
+    state = {
+        isOpen: false 
+    }
+
+    handleClic = () => {
+        console.log('clicked')
+        this.setState({
+            isOpen: !this.state.isOpen
+        }); 
+    }
+    
+    render(){
+        const {article, mystring, flag} = this.props;
+
+        const body = this.state.isOpen && <section>{article.text}</section>
+    
+
+        return(
+            <div>
+                <h2>{article.title}</h2>
+                <button onClick={this.handleClic}>
+                    {this.state.isOpen ? 'close' : 'open'}
+                </button>
+                {body}
+                <h4>{(new Date()).toDateString()}</h4>
+                <span>{mystring}</span>
+                <span>{flag}</span>
+            </div>
+        ); 
+    }
+}
+```
+
+### ```useState```
+
 ```js
 import React, {useState} from 'react'; 
 
