@@ -223,3 +223,27 @@ export default [
 </details>
 
 </details>
+
+### Installing package
+
+```
+npm add bootstrap@next
+```
+
+```js
+...
+...
+import 'bootstrap/dist/css/bootstrap.css'
+
+function App() {
+
+  return (
+    <div className = "container">
+
+      <ArticleList articles={articles} />
+    </div>
+  );
+}
+
+export default App;
+```
