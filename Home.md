@@ -30,66 +30,35 @@ import App from './components/App'
 render( <App/>, document.getElementById('root')); 
 ```
 
-
-
-
-</details>
-
-
 ```js
-import React from 'react';
-import ReactDOM from 'react-dom';
-import App from './App';
- 
+import React from 'react'; 
+import Article from './components/Article'
 
-ReactDOM.render(
-
-  <App />, 
- 
-  
-  // React.createElement('button', {
-  //   disabled: false, 
-  //   onClick: ()=> console.log( 'console...')
-  // }, 'Click me...'), 
-   
-  document.getElementById('root')
-);
-```
-
-
-```js
-import React, {useState} from 'react'; 
 
 function App() {
 
-  const [likes, setLikes] = useState(5); 
-  const [value, setValue] = useState('Текст в инпуте')
-
-  function increm(){
-    setLikes( likes + 1); 
-  }
-
-  function decrem(){
-    setLikes( likes - 1 ); 
-  }
-
-  
-
   return (
     <div className="App">
-      <h1>{likes}</h1>
-      <h2>{value}</h2>
-      <input 
-      type = "text" 
-      value={value}
-      onChange={event=>setValue(event.target.value)}
-      
-      />
-      <button onClick = {increm}>Increment</button>
-      <button onCLick = {decrem}>Decrement</button>
+      <Article />
     </div>
   );
 }
 
 export default App;
 ```
+
+```js
+
+function Article(){
+    return(
+        <div>
+            <h2>Title Article</h2>
+            <section>Section body...</section>
+        </div>
+    ); 
+}
+
+export default Article; 
+```
+
+</details>
