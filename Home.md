@@ -11,7 +11,7 @@ npm start
 <details>
 <summary>Template React App</summary>
 
-```/public/index.html```
+```./public/index.html```
 ```html
 ...
   <body>
@@ -21,7 +21,7 @@ npm start
 ...
 ```
 
-```/src/index.js```
+```./src/index.js```
 ```js
 import React from 'react';
 import {render} from 'react-dom'; 
@@ -30,10 +30,11 @@ import App from './components/App'
 render( <App/>, document.getElementById('root')); 
 ```
 
+```./src/App.js```
+
 ```js
 import React from 'react'; 
 import Article from './components/Article'
-
 
 function App() {
 
@@ -47,8 +48,9 @@ function App() {
 export default App;
 ```
 
-```js
+```./src/components/Article```
 
+```js
 function Article(){
     return(
         <div>
