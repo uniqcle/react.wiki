@@ -69,6 +69,8 @@ class App extends Component {
 
 ### ```useState```
 
+> функциональный подход
+
 ```js
 import React, {useState} from 'react'; 
 
