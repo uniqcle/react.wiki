@@ -36,6 +36,37 @@ class Article extends Component{
 }
 ```
 
+```js
+class App extends Component {
+  constructor() {
+    super();
+    this.state = {
+      activePlace: 0,
+    };
+  }
+  render() {
+    const activePlace = this.state.activePlace;
+    return (
+      <div className="App">
+        {PLACES.map((place, index) => (
+          <button
+            key={index}
+            onClick={() => {
+              this.setState({ activePlace: index });
+            }}
+          >
+              {place.name}
+          </button>
+        ))}
+        <WeatherDisplay
+          key={activePlace}
+          zip={PLACES[activePlace].zip}
+        />
+      </div>
+    );
+  }
+```
+
 ### ```useState```
 
 ```js
