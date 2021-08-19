@@ -1,9 +1,9 @@
+### Inline styles
 ```css
-/* inline styles */ 
 <h1 className="display-3 " style={{textAlign: 'center'}}>App Name</h1> 
 ...
 ```
-> свой стиль в компонентах
+### Styles in components
 
 ```js
 import MyButton from './components/UI/button/MyButton'
