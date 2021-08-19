@@ -9,8 +9,7 @@
 <details>
 <summary>Hooks</summary>
 
-* [useState](https://github.com/uniqcle/react/wiki/useState)
-* [```useState()```]()
+* [```useState```](https://github.com/uniqcle/react/wiki/useState)
 * [```useEffect()```]()
 * [```useRef()```]()
 * [```useMemo()```]()
