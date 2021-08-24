@@ -1,3 +1,46 @@
+> Functional Component
+```js
+import React, {useState} from 'react'
+
+function FuncCom(){
+    const [count, setCount] = useState(0);
+    const [comment, setComment] = useState([])
+
+    const myref = React.createRef();
+
+    const btnHandler = () =>{
+        let currentCount = count;
+        currentCount++;
+        setCount(currentCount)
+    }
+
+    const addComment = () => {
+        let commentValue=myref.current.value;
+        let comments = [...comment, commentValue];
+        setComment(comments);
+        myref.current.value=''
+    }
+
+    return(
+        <>
+            <h2>State Count {count}</h2>
+            <button onClick={btnHandler}>Click me</button>
+
+            <textarea ref={myref}></textarea>
+            <button onClick={addComment}>Add Button</button>
+
+            <div>
+                <ul>{comment.map((item,index)=>
+                    <li key={index.toString()}>{item}</li>)}
+                </ul>
+            </div>
+        </>
+    );
+}
+
+export default FuncCom;
+```
+
 > Class Component
 
 ```js
