@@ -229,33 +229,3 @@ export default [
 ```
 npm add bootstrap@next
 ```
-
-```js
-...
-...
-import 'bootstrap/dist/css/bootstrap.css'
-
-function App() {
-
-  return (
-    <div className = "container">
-
-      <ArticleList articles={articles} />
-    </div>
-  );
-}
-
-export default App;
-```
-
-```js
-//Insert styles inline
-<div className = "card" style={{width:'50%'}}>
-//or
-const style = {width:'50%'}
-...
-return(
-            <div className = "card" style={style}>
-...
-
-```
