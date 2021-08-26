@@ -49,6 +49,7 @@ export default App;
 
 <details>
 <summary>Get data from form</summary>
+
 ```js
 import React from 'react'
 import 'bootstrap/dist/css/bootstrap.css'
