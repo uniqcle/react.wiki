@@ -5,6 +5,7 @@
 * [Lifestyle](https://github.com/uniqcle/react/wiki/Lifestyle-Component)
 * [CSS](https://github.com/uniqcle/react/wiki/css)
 * [Component](https://github.com/uniqcle/react/wiki/Component)
+* [Forms](https://github.com/uniqcle/react/wiki/Forms)
 
 </details>
 
