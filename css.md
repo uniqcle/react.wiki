@@ -39,3 +39,9 @@ export default MyButton;
     cursor: pointer; 
 }
 ```
+
+### Bootstrap 
+```js
+import 'bootstrap/dist/css/bootstrap.css'
+...
+```
