@@ -1,7 +1,7 @@
 * [Functional Component](https://github.com/uniqcle/react/wiki/Component#functional-component)
 * [Class Component](https://github.com/uniqcle/react/wiki/Component#class-component)
 * [Life Cycle ](https://github.com/uniqcle/react/wiki/Component#life-cycle)
-* [Routing]()
+* [Routing](https://github.com/uniqcle/react/wiki/Component#routing)
 
 ### Functional Component
 
