@@ -1,4 +1,4 @@
-* [Functional Component]()
+* [Functional Component](https://github.com/uniqcle/react/wiki/Component#functional-component)
 * [Class Component]()
 * [Life Cycle ]()
 * [Routing]()
