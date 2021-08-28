@@ -176,3 +176,70 @@ export default Test1
 npm install react-router
 npm install react-router-dom
 ```
+
+```js
+import React from 'react'
+import {BrowserRouter as Router, Switch, Route, Link} from 'react-router-dom'
+import Main from './Main'
+import About from './About'
+import Contacts from './Contacts'
+import Other from './Other'
+
+class App extends React.Component{
+
+    render(){
+        return(
+            <>
+                <Router>
+                <ul>
+                    <li><a href="/">Main page</a></li>
+                    <li><a href="/about/">About</a></li>
+                    <li><a href="/contacts/">Contacts</a></li>
+                </ul>
+                    <Switch>
+                        <Route exact path="/" component={Main} />
+                        <Route exact path="/about" component={About} />
+                        <Route exact path="/contacts" component={Contacts} />
+                        <Route component={Other} />
+                    </Switch>
+                </Router>
+            </>
+        );
+    }
+}
+
+export default App;
+```
+
+```js
+import React from 'react'
+
+class Main extends React.Component{
+
+    render(){
+        return(
+            <>
+                It's main
+            </>
+        );
+    }
+}
+
+export default Main;
+```
+```js
+import React from 'react'
+
+class Other extends React.Component{
+
+    render(){
+        return(
+            <>
+                404 page
+            </>
+        );
+    }
+}
+
+export default Other;
+```
