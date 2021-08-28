@@ -169,3 +169,10 @@ class Test1 extends Component{
 
 export default Test1
 ```
+
+### Routing
+
+```
+npm install react-router
+npm install react-router-dom
+```
