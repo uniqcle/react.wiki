@@ -17,3 +17,13 @@ npm start
 ```
 npm add bootstrap@next
 ```
+
+### Deploy
+
+```
+npm install -g firebase-tools //Поддержка CLI от Firebase
+npm run build 
+firebase login // login google
+firebase init  // configure
+firebase deploy
+```
