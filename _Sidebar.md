@@ -1,7 +1,7 @@
 <details>
 <summary>Intro</summary>
 
-* [Installing](https://github.com/uniqcle/react/wiki/Installing-react)
+* [Installing/Configure/Deploy](https://github.com/uniqcle/react/wiki/Installing-Configure-Deploy)
 * [CSS](https://github.com/uniqcle/react/wiki/css)
 * [Component](https://github.com/uniqcle/react/wiki/Component)
 * [Forms](https://github.com/uniqcle/react/wiki/Forms)
