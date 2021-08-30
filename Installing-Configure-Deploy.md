@@ -20,7 +20,7 @@ npm add bootstrap@next
 
 ### Deploy
 
-```
+```js
 npm install -g firebase-tools //Поддержка CLI от Firebase
 npm run build 
 firebase login // login google
