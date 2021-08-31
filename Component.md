@@ -177,69 +177,78 @@ npm install react-router
 npm install react-router-dom
 ```
 
+<details>
+<summary>MPA</summary>
+
+```App.js```
 ```js
-import React from 'react'
-import {BrowserRouter as Router, Switch, Route, Link} from 'react-router-dom'
-import Main from './Main'
+import Header from './Header'
+import Home from './Home'
 import About from './About'
-import Contacts from './Contacts'
-import Other from './Other'
+import Category from './Category'
+import CategoryDescription from './CategoryDescription'
+import Error from './Error'
+import {BrowserRouter as Router, Switch, Route, Link} from 'react-router-dom'
 
-class App extends React.Component{
+function App() {
+  return (
+      <>
+        <Header />
 
-    render(){
-        return(
-            <>
-                <Router>
-                <ul>
-                    <li><a href="/">Main page</a></li>
-                    <li><a href="/about/">About</a></li>
-                    <li><a href="/contacts/">Contacts</a></li>
-                </ul>
-                    <Switch>
-                        <Route exact path="/" component={Main} />
-                        <Route exact path="/about" component={About} />
-                        <Route exact path="/contacts" component={Contacts} />
-                        <Route component={Other} />
-                    </Switch>
-                </Router>
-            </>
-        );
-    }
+        <Router>
+          <Switch>
+            <Route exact path="/" component={Home}/>
+            <Route path="/about" component={About}/>
+            <Route exact path="/cat" component={Category}/>
+            <Route path="/cat/:categoryName" component={CategoryDescription}/>
+            <Route component={Error}/>
+          </Switch>
+        </Router>
+      </>
+  );
 }
 
 export default App;
 ```
-
+```Category.jsx```
 ```js
-import React from 'react'
+import {useRouteMatch} from 'react-router-dom'
 
-class Main extends React.Component{
+function Category() {
+  let match = useRouteMatch(); 
 
-    render(){
-        return(
-            <>
-                It's main
-            </>
-        );
-    }
+    return (
+        <>
+          <h1>Category...</h1>
+          
+          <ul>
+            <li><a href={`${match.url}/notebooks`}>Ноутбуки</a></li>
+            <li><a href={`${match.url}/monitor`}>Мониторы</a></li>
+            <li><a href={`${match.url}/cellphone`}>Мобильные телефоны</a></li>
+          </ul>
+
+        </>
+    );
+  }
+  
+  export default Category;
+```
+```CategoryDescription.jsx```
+```js
+import {useParams} from 'react-router-dom'
+
+function CategoryDescription(){
+    let {categoryName} = useParams()
+
+    return(
+        <>
+            <a href="/cat">Назад</a>
+            <h2>Категория: {categoryName}</h2>
+        </>
+    )
 }
 
-export default Main;
+export default CategoryDescription; 
 ```
-```js
-import React from 'react'
 
-class Other extends React.Component{
-
-    render(){
-        return(
-            <>
-                404 page
-            </>
-        );
-    }
-}
-
-export default Other;
-```
+</details>
