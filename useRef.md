@@ -38,3 +38,33 @@ const MyInput = React.forwardRef((props, ref)=>{
 
 export default MyInput; 
 ```
+
+### ```React.createRef()```
+
+```js
+import React from 'react'
+
+function App() {
+  let textInput = React.createRef(); 
+
+  const showInput = (e) =>{
+    //console.log(e.target)
+    console.log(textInput.current)
+  }
+
+  return (
+    <div className="App">
+
+        <section>
+          <input 
+          type="text" 
+          onChange={showInput}
+          ref={textInput}
+          />
+        </section>
+    </div>
+  );
+}
+
+export default App;
+```
