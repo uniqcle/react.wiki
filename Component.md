@@ -105,22 +105,23 @@ export default ClassCom;
 
 ### Life Cycle 
 
-```js
-import React, {Component} from 'react'
+> Class Component
 
-class Test1 extends Component{
-    constructor(props){
-        super(props); 
+```js
+import React from 'react'; 
+
+ class Test1 extends React.Component{
+     constructor(props){
         console.clear(); 
         console.log('constructor')
-        
-        this.state = {
-            s1: props.arg
-        }
-    }
+        super(); 
+        this.state = ({
+            s1: 0
+        })
+     }
 
+    //При перерисовки проверяет не изменились ли стейты. Запускается каждый раз при перерисовки 
     //В отличие от конструктора, кот. запускается 1 раз. 
-    // getDerivedStateFromProps Запускается каждый раз при перерисовки
     static getDerivedStateFromProps(props, state){
         console.log( 'getDerivedStateFromProps' )
      
@@ -128,11 +129,6 @@ class Test1 extends Component{
         // return ({
         //     s1: props.arg
         // }); 
-    }
-
-    //запросы к серверу
-    componentWillMount(){
-        console.log('component will mount')
     }
 
     //component был закончил отрисовку. Первый раз отрисовал render. 
@@ -145,29 +141,66 @@ class Test1 extends Component{
         console.log('component did update')
     }
 
-
-    buttonHandler = ()=>{
-        let val = this.state.s1; 
-        val++; 
-        this.setState({
-            s1: val 
-        }); 
+    buttonHandler = () => {
+        console.log('button handler')
+        let newState = this.state.s1; 
+        newState++; 
+        this.setState({s1:newState})
     }
 
     render(){
-        console.log('render 1')
+        console.log( 'render before return')
         return(
-            <div>  
-                <h1>{this.state.s1}</h1>
-            <button onClick = {this.buttonHandler}> push</button>
-            {console.log('render 2')}
+            <>
+            <div>
+                {console.log('render in return')}
             </div>
-             
-        ); 
+            
+            <button onClick={this.buttonHandler}>Push</button>
+            <div>{this.state.s1}</div>
+            </>
+        )
     }
+ }
+
+ export default Test1; 
+```
+
+> Functional Component 
+
+```js
+import React, {useState, useEffect}  from 'react'; 
+
+function Test2(props){
+    const [s1, setS1] = useState(props.arg); 
+
+    const  buttonHandler = () => {
+        console.log('button handler')
+        let val = s1; 
+        val++; 
+        setS1(val)
+    }
+
+    //Выполняется после прорисовки компонента каждый раз
+    useEffect(()=>{
+        console.log('effect')
+    }); 
+
+
+    console.log( 'render before return')
+    return(
+        <>
+        <div>
+            {console.log('render in return')}
+        </div>
+        
+        <button onClick={buttonHandler}>Push</button>
+        { <div>{s1}</div>  }
+        </>
+    )
 }
 
-export default Test1
+export default Test2; 
 ```
 
 ### Routing
