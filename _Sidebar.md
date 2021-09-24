@@ -3,6 +3,12 @@
 
 * [Install/Config/Deploy](https://github.com/uniqcle/react/wiki/Installing-Configure-Deploy)
 * [CSS](https://github.com/uniqcle/react/wiki/css)
+
+</details>
+
+<summary>Main Concepts</summary>
+
+* [Rendering Element](https://github.com/uniqcle/react/wiki/Installing-Configure-Deploy)
 * [Component](https://github.com/uniqcle/react/wiki/Component)
 * [Forms](https://github.com/uniqcle/react/wiki/Forms)
 
