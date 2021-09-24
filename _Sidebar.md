@@ -6,9 +6,10 @@
 
 </details>
 
+<details>
 <summary>Main Concepts</summary>
 
-* [Rendering Element](https://github.com/uniqcle/react/wiki/Installing-Configure-Deploy)
+* [Rendering Element](https://github.com/uniqcle/react/wiki/Rendering-Elements)
 * [Component](https://github.com/uniqcle/react/wiki/Component)
 * [Forms](https://github.com/uniqcle/react/wiki/Forms)
 
