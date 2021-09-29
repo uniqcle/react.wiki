@@ -47,6 +47,47 @@ function MyComponent({ prop }) {
 ```
 
 
+<details>
+<summary></summary>
+
+> Разница на классах и в функциональном стиле
+
+```js
+import React, {Component} from 'react'
+
+export default class DataLoader extends Component{
+    constructor(){
+        super(); 
+        this.state = {
+            data : []
+        }
+
+    }
+
+    componentDidMount(){
+
+        fetch('https://jsonplaceholder.typicode.com/users')
+            .then( response => response.json() )
+            .then( data => {
+                console.log( data )
+                this.setState( {data} )
+            });
+    }
+
+    render(){
+        return(
+            <div>
+                <ul>
+                    {this.state.data.map(item=>(
+                       <li key={item.id.toString()}>{item.name}</li> 
+                    ))}
+                </ul>
+            </div>
+        );
+    }
+}
+```
+
 ```js
 import React, {useState, useEffect} from 'react'
 
@@ -77,3 +118,5 @@ export default function DataLoaderHook(){
     )
 }
 ```
+
+</details>
