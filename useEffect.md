@@ -1,0 +1,77 @@
+> ```useEffect(callback[, dependencies]);```
+
+* ```callback``` is the function containing the side-effect logic. callback is executed right after changes were being pushed to DOM.
+* ```dependencies``` is an optional array of dependencies. ```useEffect()``` executes callback only if the dependencies have changed between renderings.
+
+### Not provided
+
+the side-effect runs after every rendering.
+
+```js
+import { useEffect } from 'react';
+function MyComponent() {
+  useEffect(() => {
+    // Runs after EVERY rendering
+  });  
+}
+```
+
+### An empty array ```[]```
+
+the side-effect runs once after the initial rendering. Analog ```componentDidMount()```
+
+```js
+import { useEffect } from 'react';
+function MyComponent() {
+  useEffect(() => {
+    // Runs ONCE after initial rendering
+  }, []);
+}
+```
+
+### Has props or state values [prop1, prop2, ..., state1, state2]
+
+the side-effect runs only when any depenendecy value changes.
+
+```js
+import { useEffect, useState } from 'react';
+function MyComponent({ prop }) {
+  const [state, setState] = useState('');
+  useEffect(() => {
+    // Runs ONCE after initial rendering
+    // and after every rendering ONLY IF `prop` or `state` changes
+  }, [prop, state]);
+}
+```
+
+
+```js
+import React, {useState, useEffect} from 'react'
+
+export default function DataLoaderHook(){
+    const [data, setData] = useState([])
+
+    //принимает ф-ю, кот. будет обрабатывать этот useEffect
+    //Используется для перехвата многих состояний жизненного цикла компонента
+    useEffect(()=>{ 
+        
+        fetch('https://jsonplaceholder.typicode.com/users')
+        .then( response => response.json() )
+        .then( data => {
+            console.log( data )
+            setData( data )
+        });
+
+    }, [])
+
+    return(
+        <div>
+            <ul>
+                {data.map(item=>(
+                    <li key={item.id}>{item.name}</li>
+                ))}
+            </ul>
+        </div>
+    )
+}
+```
