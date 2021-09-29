@@ -7,7 +7,7 @@
 </details>
 
 <details>
-<summary>Main Concepts</summary>
+<summary>Main</summary>
 
 * [Rendering Element](https://github.com/uniqcle/react/wiki/Rendering-Elements)
 * [Component](https://github.com/uniqcle/react/wiki/Component)
