@@ -32,6 +32,22 @@ function App() {
 export default App;
 ```
 
+```js
+import React, {useState} from 'react'; 
+
+export default function ButtonHook(){
+
+    const [buttonText, setButtonText] = useState('Click with Hooks'); 
+
+    return(
+        <>
+         <button onClick={()=> setButtonText('Clicked')}>{buttonText}</button>
+        </>
+    ); 
+}
+```
+
+
 ### ```setState```
 ```js
 import React, {Component} from 'react';
