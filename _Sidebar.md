@@ -19,7 +19,7 @@
 <summary>Hooks</summary>
 
 * [```useState```](https://github.com/uniqcle/react/wiki/useState)
-* [```useEffect()```]()
+* [```useEffect()```](https://github.com/uniqcle/react/wiki/useEffect)
 * [```useRef()```](https://github.com/uniqcle/react/wiki/useRef)
 * [```useMemo()```]()
 * [```useCallback()```]()
