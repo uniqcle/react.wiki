@@ -48,9 +48,7 @@ function MyComponent({ prop }) {
 
 
 <details>
-<summary></summary>
-
-> Разница на классах и в функциональном стиле
+<summary>Разница на классах и в функциональном стиле</summary>
 
 ```js
 import React, {Component} from 'react'
