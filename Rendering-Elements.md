@@ -15,6 +15,20 @@ const title = React.createElement('h1', {}, 'Cart Title');
   const span = cE('span', {}, 'spanning')
   const paragraph = cE('p', {}, span)
 
+const p1 = React.createElement('p', {key: 'p1'}, 'hi'); 
+const p2 = React.createElement('p', {key: 'p2'}, 'world'); 
+const div = React.createElement('div', {}, [p1, p2])
+
+const ul = React.createElement('ul', {})
+
+
+const buttonHandler =() => {
+  let currentValue = inputRef.current.value; 
+  if(currentValue === '') return false; 
+  const li = React.createElement('li', {key : currentValue.toString()}, currentValue); 
+  setListItems( li ) 
+
+}
 
 //Вставка элемента
 {title2}
