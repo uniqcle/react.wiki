@@ -3,6 +3,8 @@
 * ```callback``` is the function containing the side-effect logic. callback is executed right after changes were being pushed to DOM.
 * ```dependencies``` is an optional array of dependencies. ```useEffect()``` executes callback only if the dependencies have changed between renderings.
 
+Хук ```useEffect``` позволяет управлять различными сопутствующими действиями в функциональном компоненте или то, что называется "side effects" (побочные эффекты), например, извлечение данных, ручное изменение структуры DOM, использование таймеров, логгирование и т.д.. То есть в ```useEffect``` выполняет те действия, которые мы не можем выполнить в основной части функционального компонента. Этот хук фактически служит той же цели, что методы жизненного цикла ```componentDidMount```, ```componentDidUpdate``` и ```componentWillUnmount``` в классах-компонентах.
+
 ### Not provided
 
 the side-effect runs after every rendering.
@@ -31,7 +33,7 @@ function MyComponent() {
 
 ### Has props or state values [prop1, prop2, ..., state1, state2]
 
-the side-effect runs only when any depenendecy value changes.
+the side-effect runs only when any depenendecy value changes. Analog ```componentDidUpdate```
 
 ```js
 import { useEffect, useState } from 'react';
