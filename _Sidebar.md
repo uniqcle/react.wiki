@@ -26,3 +26,11 @@
 * [```useContext()```]()
 
 </details>
+
+
+<details>
+<summary>Redux</summary>
+
+* [Redux Toolkit](https://github.com/uniqcle/react/wiki/Redux-Toolkit)
+
+</details>
