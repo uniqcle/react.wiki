@@ -10,6 +10,10 @@ npm install -g create-react-app //install globally
 npx create-react-app my-app
 cd my-app
 npm start
+
+//Extentions VS
+simple react snippets
+prettier
 ```
 
 ### Installing package
