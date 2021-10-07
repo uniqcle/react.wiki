@@ -45,3 +45,48 @@ export default MyButton;
 import 'bootstrap/dist/css/bootstrap.min.css';
 ...
 ```
+
+> ```components/count.jsx```
+```js
+import React, {Component} from 'react'
+ 
+class Count extends Component{
+    state = {
+        count: 0,
+        imgUrl:"https://cdn.pixabay.com/photo/2015/03/26/09/47/sky-690293_960_720.jpg", 
+        imgRandomUrl: "https://picsum.photos/200"        
+    }
+
+    styles = {
+        stylesImg : {
+            height: 200 , 
+            borderWidth : 5 , 
+            borderColor: 'black',
+            borderStyle: 'solid', 
+            borderWidth: 20 + 'px',
+        }, 
+        stylesBtn : {
+            borderRadius: 10 + 'px'
+        }
+    }
+
+    
+    render(){
+        return(
+            <>
+                <img style={this.styles.stylesImg} src={this.state.imgRandomUrl} alt="lorem" />
+                <span className="badge bg-secondary" style={this.styles.stylesBtn}>{this.formatCount()}</span>
+                <button className="btn btn-primary">Click</button>
+            </>
+        )
+    }
+
+    formatCount(){
+        const { count } = this.state; 
+        return count === 0 ? 'Zero' : count; 
+    }
+    
+}
+
+export default Count;
+```
