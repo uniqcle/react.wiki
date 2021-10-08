@@ -1,5 +1,5 @@
 - [Class Component Template](https://github.com/uniqcle/react/wiki/Class-Component#class-component-template)
-- [Binding Event Handlers]()
+- [Binding Event Handlers](https://github.com/uniqcle/react/wiki/Class-Component#binding-event-handlers)
 - [Life Cycle]()
 
 ### Class Component Template
