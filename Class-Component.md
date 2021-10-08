@@ -200,6 +200,51 @@ export default Cart;
 
 </details>
 
+### Binding Event Handlers
+
+> Binding in ```constructor()```
+
+```js
+...
+    constructor() {
+        super();
+        this.handleButton = this.handleButton.bind(this)
+    }
+
+
+    render() {
+        return (
+            <>
+             <button onClick={this.handleButton}>Click</button>
+            </>
+        )
+    }
+
+
+    handleButton() {
+        console.log('increment', this) 
+    }
+```
+
+> Arrow Function
+
+```js
+    render() {
+        return (
+            <>
+                <button onClick={this.handleButton}>Click</button>
+            </>
+        )
+    }
+
+
+    handleButton = () => {
+        console.log('increment', this)
+    }
+```
+
+
+
 ### Life Cycle 
 
 > Class Component
