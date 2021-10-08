@@ -1,0 +1,264 @@
+### Class Component
+
+```js
+import React from 'react'
+
+class ClassCom extends React.Component{
+
+    constructor(props){
+       super(props);
+       this.state = {
+           count : 0,
+           comment: []
+       }
+       this.myref = React.createRef();
+    }
+
+    buttonHandler = () => {
+        let currentCount = this.state.count;
+        currentCount++;
+        this.setState({
+            count: currentCount
+        })
+
+    }
+
+    addComment = () => {
+        let comment = this.myref.current.value;
+        let comments = this.state.comment;
+        comments.push(comment)
+        this.setState({
+            'comments' : comments
+        })
+        this.myref.current.value = ''
+    }
+
+    render(){
+        return(
+            <>
+                <h2>{this.props.materila}</h2>
+                <h2>{this.state.count}</h2>
+                <button onClick={this.buttonHandler}>Click me!</button>
+
+                <textarea ref={this.myref}></textarea>
+                <button onClick={this.addComment}>add comment</button>
+
+                <div>
+                    <ul>{this.state.comment.map(item=><li key={new Date.now()}>{item}</li>)}</ul>
+                </div>
+            </>
+        )
+    }
+}
+
+export default ClassCom;
+```
+
+<details>
+<summary>Cart</summary> 
+
+> App.js
+
+```js
+import React from 'react'
+import './App.css'
+import goodsArr from './goods.json'
+import Goods from './Goods.jsx'
+import Cart from './Cart'
+
+class App extends React.Component {
+  constructor(){
+    super();
+    this.state = {
+      cart: {}, 
+      count: 0
+    }
+  }
+
+
+  addToCart = (e) => {
+    if(!e.target.classList.contains('add-to-cart')) return false; 
+    console.log( e.target )
+    let cartTemp = this.state.cart; 
+    cartTemp[e.target.dataset.key] ? cartTemp[e.target.dataset.key]++ :  cartTemp[e.target.dataset.key] = 1; 
+    this.setState({cart: cartTemp}) 
+    let count = this.state.count; 
+    count++; 
+    this.setState({'count': count})
+
+  }
+ 
+
+  render() {
+
+    let showCart
+  
+    if(this.state.count !== 0){
+      showCart = <Cart cart={this.state.cart} goods={goodsArr}/>
+    } else {
+      showCart = 'Empty'
+    }
+
+    return(
+      <>
+          <div className="container">
+            <h1>Cart</h1>
+              <div className="goods-field" onClick={this.addToCart}>
+            
+              {goodsArr.map(item=> (
+                <Goods title={item.title} cost={item.cost} image={item.image} articul={item.articul} key={item.articul} />
+              ))}
+              </div>
+              
+              {showCart} 
+          </div>
+
+             
+      </>
+       
+    )
+  }
+ 
+}
+
+export default App;
+```
+
+> Goods.js
+
+```js
+import React from 'react'
+
+class Goods extends React.Component {
+
+    render() {
+        return (
+            <>
+                <div className="goods-block">
+                    <img src={this.props.image} alt=""/>
+                    <p>{this.props.title}</p>
+                    <p>{this.props.cost}</p>
+                    <button className="add-to-cart" data-key={this.props.articul}>Add to cart</button>
+                </div>
+            </>
+        )
+    }
+}
+
+export default Goods;
+```
+
+> cart.js
+
+```js
+import React from 'react'
+
+class Cart extends React.Component {
+
+getGoodFromArr = (art) => {
+    for (let i = 0; i < this.props.goods.length; i++) {
+        if (art === this.props.goods[i]['articul']){
+            return this.props.goods[i];
+        }
+    }
+}    
+
+
+renderObj = () => {
+    let out = []; 
+    for(let key in this.props.cart ){
+        let good = this.getGoodFromArr(key); 
+        console.log( good ); 
+        out.push(
+            <tr key={key}>
+                <td>{good['title']}</td>
+                <td>{this.props.cart[key]}</td>
+                <td>{this.props.cart[key]*good['cost']}</td>
+            </tr>);
+
+    }
+    return out; 
+}    
+
+render(){
+    return (
+        <div className="cart-field">
+            <h1>Корзина</h1>
+            <table>
+                <tbody>
+                <tr><th>Art</th><th>Count</th><th>Cost</th></tr>        
+                {  this.renderObj()  }
+                </tbody>
+            </table>
+        </div>
+        );
+}
+}
+
+export default Cart;
+```
+
+</details>
+
+### Life Cycle 
+
+> Class Component
+
+```js
+import React from 'react'; 
+
+ class Test1 extends React.Component{
+     constructor(props){
+        console.clear(); 
+        console.log('constructor')
+        super(); 
+        this.state = ({
+            s1: 0
+        })
+     }
+
+    //При перерисовки проверяет не изменились ли стейты. Запускается каждый раз при перерисовки 
+    //В отличие от конструктора, кот. запускается 1 раз. 
+    static getDerivedStateFromProps(props, state){
+        console.log( 'getDerivedStateFromProps' )
+     
+        return null; //смотрим что лежит в пропсках и изменяем его при необходимости
+        // return ({
+        //     s1: props.arg
+        // }); 
+    }
+
+    //component был закончил отрисовку. Первый раз отрисовал render. 
+    componentDidMount(){
+        console.log('component did mount')
+    }
+
+    //component был обновлен после отрисовки. После каждого обновления
+    componentDidUpdate(){
+        console.log('component did update')
+    }
+
+    buttonHandler = () => {
+        console.log('button handler')
+        let newState = this.state.s1; 
+        newState++; 
+        this.setState({s1:newState})
+    }
+
+    render(){
+        console.log( 'render before return')
+        return(
+            <>
+            <div>
+                {console.log('render in return')}
+            </div>
+            
+            <button onClick={this.buttonHandler}>Push</button>
+            <div>{this.state.s1}</div>
+            </>
+        )
+    }
+ }
+
+ export default Test1; 
+```
