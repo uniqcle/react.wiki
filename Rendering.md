@@ -1,3 +1,5 @@
+### Elements
+
 ```js
 const title = React.createElement('h1', {}, 'Cart Title'); 
   
@@ -34,4 +36,30 @@ const buttonHandler =() => {
 {title2}
 {cE('input', {})}
 {paragraph}
+```
+
+### Lists
+
+```js
+class Count extends Component {
+    state = {
+...
+        tags: ['tag1', 'tag2', 'tag3']
+    }
+...
+
+
+    render() {
+        return (
+            <>
+...
+                <ul>
+                    {this.state.tags.map(tag => (
+                        <li key={tag.toString()}>{tag}</li>
+                    ))}
+                </ul>
+            </>
+        )
+    }
+...
 ```
