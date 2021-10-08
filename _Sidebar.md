@@ -3,9 +3,9 @@
 
 * [Install/Config/Deploy](https://github.com/uniqcle/react/wiki/Installing-Configure-Deploy)
 * [Rendering](https://github.com/uniqcle/react/wiki/Rendering)
-* [Component](https://github.com/uniqcle/react/wiki/Component)
+* [Class Component](https://github.com/uniqcle/react/wiki/Class-Component)
+* [Functional Component](https://github.com/uniqcle/react/wiki/Functional-Component)
 * [CSS](https://github.com/uniqcle/react/wiki/css)
-* [Forms](https://github.com/uniqcle/react/wiki/Forms)
 
 </details>
 
@@ -13,6 +13,13 @@
 <summary>Routing</summary>
 
 * [Routing](https://github.com/uniqcle/react/wiki/Routing)
+
+</details>
+
+<details>
+<summary>Forms</summary>
+
+* [Get Data from Forms](https://github.com/uniqcle/react/wiki/Get-Data-from-Forms)
 
 </details>
 
