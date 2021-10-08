@@ -12,7 +12,7 @@
 <details>
 <summary>Routing</summary>
 
-* [Forms](https://github.com/uniqcle/react/wiki/Forms)
+* [Routing](https://github.com/uniqcle/react/wiki/Routing)
 
 </details>
 
