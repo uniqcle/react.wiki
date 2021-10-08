@@ -1,4 +1,4 @@
-### Class Component
+### Class Component Template
 
 ```js
 import React from 'react'
