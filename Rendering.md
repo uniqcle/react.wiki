@@ -63,3 +63,26 @@ class Count extends Component {
     }
 ...
 ```
+
+### Conditional Rendering
+
+```js
+    render() {
+        return (
+            <>
+                {this.state.tags.length === 0 && "Please, create a new tag!"}
+                {this.renderTags()}
+            </>
+        )
+    }
+
+    renderTags() {
+        if (this.state.tags.length === 0) return <p>There are not tags</p>
+
+        return (<ul>
+            {this.state.tags.map(tag => (
+                <li key={tag.toString()}>{tag}</li>
+            ))}
+        </ul>);
+    }
+```
