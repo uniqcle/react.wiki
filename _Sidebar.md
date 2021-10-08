@@ -2,7 +2,7 @@
 <summary>Main</summary>
 
 * [Install/Config/Deploy](https://github.com/uniqcle/react/wiki/Installing-Configure-Deploy)
-* [Rendering Element](https://github.com/uniqcle/react/wiki/Rendering-Elements)
+* [Rendering](https://github.com/uniqcle/react/wiki/Rendering)
 * [Component](https://github.com/uniqcle/react/wiki/Component)
 * [CSS](https://github.com/uniqcle/react/wiki/css)
 * [Forms](https://github.com/uniqcle/react/wiki/Forms)
