@@ -1,4 +1,4 @@
-<details>
+<details open>
 <summary>Main</summary>
 
 * [Install/Config/Deploy](https://github.com/uniqcle/react/wiki/Installing-Configure-Deploy)
