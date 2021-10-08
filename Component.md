@@ -1,9 +1,5 @@
-* [Functional Component](https://github.com/uniqcle/react/wiki/Component#functional-component)
-* [Class Component](https://github.com/uniqcle/react/wiki/Component#class-component)
-* [Life Cycle ](https://github.com/uniqcle/react/wiki/Component#life-cycle)
-* [Routing](https://github.com/uniqcle/react/wiki/Component#routing)
 
-### Functional Component
+### Functional Component Template
 
 ```js
 import React, {useState} from 'react'
@@ -171,7 +167,7 @@ export default Cart;
 
 
 
-> Functional Component 
+### Functional Component Lifecycle
 
 ```js
 import React, {useState, useEffect}  from 'react'; 
