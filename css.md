@@ -1,3 +1,10 @@
+### import packages
+
+```js
+import 'bootstrap/dist/css/bootstrap.css'
+import 'font-awesome/css/font-awesome.css'
+```
+
 ### Inline styles
 ```css
 <h1 className="display-3 " style={{textAlign: 'center'}}>App Name</h1> 
