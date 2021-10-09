@@ -251,7 +251,7 @@ export default Cart;
 
 ### Passing Event Arguments
 
-> 1 way
+> Wrap Function
 
 ```js
     handleIncrement = (product) => {
@@ -275,7 +275,27 @@ export default Cart;
                 </button>
 ```
 
-> 2 way
+> inline function reference call
+
+```js
+    handleIncrement = (product) => {
+        console.log( product )
+        //console.log('this is ', this)
+        this.setState({count: this.state.count + 1})
+    }
+
+    render(){
+        return(
+            <>
+                <button 
+                onClick={ () => {this.handleIncrement( {id:1} )} } //inline function reference call
+                className="btn btn-primary"
+                >Click
+                </button>
+            </>
+        )
+    }
+```
 
 ### Life Cycle 
 
