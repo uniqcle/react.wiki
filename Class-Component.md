@@ -1,6 +1,8 @@
 - [Class Component Template](https://github.com/uniqcle/react/wiki/Class-Component#class-component-template)
 - [Binding Event Handlers](https://github.com/uniqcle/react/wiki/Class-Component#binding-event-handlers)
+- [Passing Event Arguments]()
 - [Life Cycle](https://github.com/uniqcle/react/wiki/Class-Component#life-cycle)
+
 
 ### Class Component Template
 
@@ -247,7 +249,8 @@ export default Cart;
     }
 ```
 
-> Passing Event Arguments
+### Passing Event Arguments
+
 > 1 way
 
 ```js
