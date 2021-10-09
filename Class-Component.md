@@ -247,11 +247,34 @@ export default Cart;
     }
 ```
 
+> Passing Event Arguments
+> 1 way
 
+```js
+    handleIncrement = (product) => {
+        console.log( product )
+        //console.log('this is ', this)
+        this.setState({count: this.state.count + 1})
+    }
+
+    doHandleIncrement = () => {
+        this.handleIncrement({id:1})
+    }
+
+    
+    render(){
+        return(
+            <>
+                <button 
+                onClick={this.doHandleIncrement} //function reference call
+                className="btn btn-primary"
+                >Click
+                </button>
+```
+
+> 2 way
 
 ### Life Cycle 
-
-> Class Component
 
 ```js
 import React from 'react'; 
