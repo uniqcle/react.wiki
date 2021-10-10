@@ -378,6 +378,47 @@ export default Movies;
     }
 ```
 
+### Passing Data to Components
+
+> setting
+
+```js
+import React, {Component} from 'react'
+import Count from './count'
+
+export default class Counts extends Component{
+
+    state = {
+        counts: [
+            {id: 1, value: 4}, 
+            {id: 2, value: 0}, 
+            {id: 3, value: 3}, 
+            {id: 4, value: 0}, 
+        ]
+    }
+
+    render(){
+        return(
+            <>
+            {this.state.counts.map( item => (
+                <Count key={item.id} value={item.value} selected={true}/>
+                <Count key={item.id} value={item.value} selected}/>
+            ) )}
+            </>
+        )
+    }
+}
+```
+
+> getting
+
+```js
+ 
+class Count extends Component{
+    state = {
+        count: this.props.value,
+```
+
 ### Life Cycle 
 
 ```js
