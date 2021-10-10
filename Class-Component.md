@@ -3,6 +3,7 @@
 - [Passing Event Arguments](https://github.com/uniqcle/react/wiki/Class-Component#passing-event-arguments)
 - [Passing Data to Components](https://github.com/uniqcle/react/wiki/Class-Component#passing-data-to-components)
 - [Passing Children](https://github.com/uniqcle/react/wiki/Class-Component#passing-children)
+- [Raising and Handling Events]()
 - [Life Cycle](https://github.com/uniqcle/react/wiki/Class-Component#life-cycle)
 
 
@@ -436,6 +437,49 @@ class Count extends Component{
 return(
             <>
             {this.props.children}
+...
+```
+
+### Raising and Handling Events
+
+```js
+export default class Counts extends Component{
+
+    state = {
+        counts: [
+            {id: 1, value: 4}, 
+            {id: 2, value: 0}, 
+            {id: 3, value: 3}, 
+            {id: 4, value: 0}, 
+        ]
+    }
+
+    handleDelete = () => {
+        console.log( 'handleDelete called')
+    }
+
+    render(){
+        return(
+            <>
+            {this.state.counts.map( item => (
+                <Count 
+
+                onDelete={this.handleDelete}
+
+                key={item.id} 
+                value={item.value} 
+                selected={true}>
+...
+```
+
+> count
+
+```js
+...
+            <button
+            onClick={this.props.onDelete}
+            className="btn btn-danger sm-2 m-2">Delete
+            </button>
 ...
 ```
 
