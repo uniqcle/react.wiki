@@ -1,7 +1,7 @@
 - [Class Component Template](https://github.com/uniqcle/react/wiki/Class-Component#class-component-template)
 - [Binding Event Handlers](https://github.com/uniqcle/react/wiki/Class-Component#binding-event-handlers)
 - [Passing Event Arguments](https://github.com/uniqcle/react/wiki/Class-Component#passing-event-arguments)
-- [Passing Data to Components]()
+- [Passing Data to Components](https://github.com/uniqcle/react/wiki/Class-Component#passing-data-to-components)
 - [Life Cycle](https://github.com/uniqcle/react/wiki/Class-Component#life-cycle)
 
 
