@@ -2,7 +2,7 @@
 - [Binding Event Handlers](https://github.com/uniqcle/react/wiki/Class-Component#binding-event-handlers)
 - [Passing Event Arguments](https://github.com/uniqcle/react/wiki/Class-Component#passing-event-arguments)
 - [Passing Data to Components](https://github.com/uniqcle/react/wiki/Class-Component#passing-data-to-components)
-- [Passing Children]()
+- [Passing Children](https://github.com/uniqcle/react/wiki/Class-Component#passing-children)
 - [Life Cycle](https://github.com/uniqcle/react/wiki/Class-Component#life-cycle)
 
 
