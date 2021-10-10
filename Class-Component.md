@@ -442,6 +442,8 @@ return(
 
 ### Raising and Handling Events
 
+> ```counts.jsx```
+
 ```js
 export default class Counts extends Component{
 
@@ -472,12 +474,55 @@ export default class Counts extends Component{
 ...
 ```
 
-> count
+> ```count.jsx```
 
 ```js
 ...
             <button
             onClick={this.props.onDelete}
+            className="btn btn-danger sm-2 m-2">Delete
+            </button>
+...
+```
+
+> Raising and Handling Events with parameters
+
+```js
+    state = {
+        counters: [
+            {id: 1, value: 4}, 
+            {id: 2, value: 0}, 
+            {id: 3, value: 3}, 
+            {id: 4, value: 0}, 
+        ]
+    }
+
+    handleDelete = (counterId) => {
+        console.log( 'handleDelete called', counterId)
+    }
+
+    render(){
+        return(
+            <>
+            {this.state.counters.map( counter => (
+                <Count 
+                onDelete={this.handleDelete}
+                key={counter.id} 
+                counter={counter}
+                selected
+                />
+            ) )}
+            </>
+        )
+    }
+```
+
+> count
+
+```js
+...
+            <button
+            onClick={ () => this.props.onDelete( this.props.counter.id ) }
             className="btn btn-danger sm-2 m-2">Delete
             </button>
 ...
