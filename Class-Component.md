@@ -2,6 +2,7 @@
 - [Binding Event Handlers](https://github.com/uniqcle/react/wiki/Class-Component#binding-event-handlers)
 - [Passing Event Arguments](https://github.com/uniqcle/react/wiki/Class-Component#passing-event-arguments)
 - [Passing Data to Components](https://github.com/uniqcle/react/wiki/Class-Component#passing-data-to-components)
+- [Passing Children]()
 - [Life Cycle](https://github.com/uniqcle/react/wiki/Class-Component#life-cycle)
 
 
@@ -417,6 +418,25 @@ export default class Counts extends Component{
 class Count extends Component{
     state = {
         count: this.props.value,
+```
+
+### Passing Children
+
+```js
+            {this.state.counts.map( item => (
+                <Count key={item.id} value={item.value} selected={true}>
+                    <h2>Title  element {item.id}</h2>
+                </Count>
+            ) )}
+```
+
+>children
+
+```js
+return(
+            <>
+            {this.props.children}
+...
 ```
 
 ### Life Cycle 
