@@ -4,6 +4,7 @@
 - [Passing Data to Components](https://github.com/uniqcle/react/wiki/Class-Component#passing-data-to-components)
 - [Passing Children](https://github.com/uniqcle/react/wiki/Class-Component#passing-children)
 - [Raising and Handling Events](https://github.com/uniqcle/react/wiki/Class-Component#raising-and-handling-events)
+- [Removing the Local State]()
 - [Life Cycle](https://github.com/uniqcle/react/wiki/Class-Component#life-cycle)
 
 
