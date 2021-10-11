@@ -542,6 +542,78 @@ export default Counters;
 ...
 ```
 
+
+### Removing the Local State
+
+```js
+import React, { Component } from 'react';
+import Counter from './counter'
+
+class Counters extends Component {
+    state = {
+        counters: [
+            { id: 1, value: 4 },
+            { id: 2, value: 2 },
+            { id: 3, value: 43 },
+            { id: 4, value: 0 },
+        ]
+    }
+
+    handleIncrement = (counter) => {
+        const counters = [...this.state.counters];
+        const index = counters.indexOf(counter)
+        counters[index] = { ...counter }
+        counters[index].value++;
+        this.setState({ counters })
+    }
+
+    handleDelete = (counter) => {
+        const filtered = this.state.counters.filter(item => {
+            return item.id !== counter.id
+        })
+        this.setState({ counters: filtered })
+    }
+
+    handleReset = () => {
+        const counters = this.state.counters.map(c => {
+            c.value = 0;
+            return c;
+        })
+        this.setState({ counters })
+    }
+
+    render() {
+        return (
+            <>
+                <button
+                    onClick={this.handleReset}
+                    className="btn-primary btn-sm m-2">Reset</button>
+
+                {this.state.counters.map(counter => (
+                    <Counter
+                        key={counter.id}
+                        onIncrement={this.handleIncrement}
+                        onDelete={this.handleDelete}
+                        counter={counter}
+                    />
+                ))}
+            </>
+        );
+    }
+}
+
+export default Counters;
+```
+```js
+...
+<button
+    onClick={() => this.props.onIncrement(this.props.counter)}
+    className="btn btn-primary">
+    Click
+</button>
+...
+```
+
 ### Life Cycle 
 
 ```js
