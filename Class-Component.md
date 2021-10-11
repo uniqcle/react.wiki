@@ -442,9 +442,10 @@ return(
 
 ### Raising and Handling Events
 
-> without parameters. ```counts.jsx```
+> without parameters.  
 
 ```js
+//counts.jsx
 export default class Counts extends Component{
 
     state = {
