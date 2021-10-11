@@ -5,7 +5,7 @@
 - [Passing Children](https://github.com/uniqcle/react/wiki/Class-Component#passing-children)
 - [Raising and Handling Events](https://github.com/uniqcle/react/wiki/Class-Component#raising-and-handling-events)
 - [Removing the Local State](https://github.com/uniqcle/react/wiki/Class-Component#removing-the-local-state)
-- [Lifting the State Up]()
+- [Lifting the State Up](https://github.com/uniqcle/react/wiki/Class-Component#lifting-the-state-up)
 - [Life Cycle](https://github.com/uniqcle/react/wiki/Class-Component#life-cycle)
 
 
