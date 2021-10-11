@@ -667,6 +667,211 @@ class App extends Component {
 ...
 ```
 
+<details>
+<summary>Lifting the State up</summary>
+
+> ```index.js```
+
+```js
+import React from 'react';
+import ReactDOM from 'react-dom';
+import './index.css';
+import reportWebVitals from './reportWebVitals';
+import 'bootstrap/dist/css/bootstrap.css';
+import App from './App'
+
+ReactDOM.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+  document.getElementById('root')
+);
+
+// If you want to start measuring performance in your app, pass a function
+// to log results (for example: reportWebVitals(console.log))
+// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
+reportWebVitals();
+```
+
+> ```App.js```
+
+```js
+import React, { Component } from 'react';
+import './App.css';
+import Counters from './components/counters'
+import Navbar from './components/navbar'
+
+class App extends Component {
+
+  state = {
+    counters: [
+      { id: 1, value: 4 },
+      { id: 2, value: 2 },
+      { id: 3, value: 43 },
+      { id: 4, value: 0 },
+    ]
+  }
+
+  handleIncrement = (counter) => {
+    const counters = [...this.state.counters];
+    const index = counters.indexOf(counter)
+    counters[index] = { ...counter }
+    counters[index].value++;
+    this.setState({ counters })
+  }
+
+  handleDelete = (counter) => {
+    const filtered = this.state.counters.filter(item => {
+      return item.id !== counter.id
+    })
+    this.setState({ counters: filtered })
+  }
+
+  handleReset = () => {
+    const counters = this.state.counters.map(c => {
+      c.value = 0;
+      return c;
+    })
+    this.setState({ counters })
+  }
+
+  render() {
+    return (
+      <>
+        <Navbar />
+        <main className="container">
+          <Counters
+            counters={this.state.counters}
+            onReset={this.handleReset}
+            onIncrement={this.handleIncrement}
+            onDelete={this.handleDelete}
+          />
+        </main>
+
+      </>
+    );
+  }
+}
+
+export default App;
+```
+
+> ```counters.jsx```
+
+```js
+import React, { Component } from 'react';
+import Counter from './counter'
+
+class Counters extends Component {
+
+    render() {
+        return (
+            <>
+                <button
+                    onClick={this.props.onReset}
+                    className="btn-primary btn-sm m-2">Reset</button>
+
+                {this.props.counters.map(counter => (
+                    <Counter
+                        key={counter.id}
+                        onIncrement={this.props.onIncrement}
+                        onDelete={this.props.onDelete}
+                        counter={counter}
+                    />
+                ))}
+            </>
+        );
+    }
+}
+
+export default Counters;
+```
+
+> ```counter.jsx```
+
+```js
+import React, { Component } from 'react'
+
+class Counter extends Component {
+
+    state = {
+        //value: this.props.counter.value,
+        imgUrl: "https://cdn.pixabay.com/photo/2015/03/26/09/47/sky-690293_960_720.jpg",
+        imgRandomUrl: "https://picsum.photos/200",
+        tags: ['tag1', 'tag2', 'tag3']
+    }
+
+    styles = {
+        stylesImg: {
+            height: 200,
+            borderWidth: 5,
+            borderColor: 'black',
+            borderStyle: 'solid',
+        },
+        stylesBtn: {
+            borderRadius: 10 + 'px'
+        }
+    }
+
+    // constructor(props) {
+    //     super(props);
+    //     //this.handleButton = this.handleButton.bind(this)
+    // }
+
+    render() {
+        return (
+            <>
+                {/* <img style={this.styles.stylesImg} src={this.state.imgRandomUrl} alt="lorem" /> */}
+                <span className={this.setClassBadge()} style={this.styles.stylesBtn}>{this.formatCount()}</span>
+
+                <button
+                    onClick={() => this.props.onIncrement(this.props.counter)}
+                    className="btn btn-primary">
+                    Click
+                </button>
+
+                <button
+                    onClick={() => this.props.onDelete(this.props.counter)}
+                    className="btn btn-danger sm-2 m-2">
+                    Delete
+                </button>
+
+                {this.state.tags.length === 0 && "Please, create a new tag!"}
+                {/* {this.renderTags()} */}
+            </>
+        )
+    }
+
+    renderTags() {
+        if (this.state.tags.length === 0) return <p>There are not tags</p>
+
+        return (<ul>
+            {this.state.tags.map(tag => (
+                <li key={tag.toString()}>{tag}</li>
+            ))}
+        </ul>);
+
+    }
+
+    setClassBadge() {
+        let classes = "badge m-2 badge-";
+        classes += (this.props.counter.value === 0) ? 'warning' : 'primary';
+        return classes;
+    }
+
+    formatCount() {
+        const value = this.props.counter.value;
+        return value === 0 ? 'Zero' : value;
+    }
+
+}
+
+export default Counter;
+```
+
+</details>
+
+
 ### Life Cycle 
 
 ```js
