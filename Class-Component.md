@@ -604,7 +604,17 @@ class Counters extends Component {
 
 export default Counters;
 ```
+
+> ```counters.jsx```
+
 ```js
+//state со счетчиком убираем
+state = {
+    //value: this.props.counter.value,
+    imgUrl: "https://cdn.pixabay.com/photo/2015/03/26/09/47/sky-690293_960_720.jpg",
+    imgRandomUrl: "https://picsum.photos/200",
+    tags: ['tag1', 'tag2', 'tag3']
+}
 ...
 <button
     onClick={() => this.props.onIncrement(this.props.counter)}
