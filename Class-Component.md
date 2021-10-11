@@ -5,6 +5,7 @@
 - [Passing Children](https://github.com/uniqcle/react/wiki/Class-Component#passing-children)
 - [Raising and Handling Events](https://github.com/uniqcle/react/wiki/Class-Component#raising-and-handling-events)
 - [Removing the Local State](https://github.com/uniqcle/react/wiki/Class-Component#removing-the-local-state)
+- [Lifting the State Up]()
 - [Life Cycle](https://github.com/uniqcle/react/wiki/Class-Component#life-cycle)
 
 
@@ -621,6 +622,48 @@ state = {
     className="btn btn-primary">
     Click
 </button>
+...
+```
+
+### Lifting the State Up
+
+
+```js
+//app.jsx
+class App extends Component {
+
+  state = {
+    counters: [
+      { id: 1, value: 4 },
+      { id: 2, value: 2 },
+      { id: 3, value: 43 },
+      { id: 4, value: 0 },
+    ]
+  }
+  handleIncrement = (counter) => {
+    ... 
+    this.setState({ counters })
+  }
+...
+<main className="container">
+  <Counters
+    counters={this.state.counters}
+    onReset={this.handleReset}
+    onIncrement={this.handleIncrement}
+    onDelete={this.handleDelete}
+  />
+</main>
+...
+//counters.jsx
+...
+{this.props.counters.map(counter => (
+    <Counter
+        key={counter.id}
+        onIncrement={this.props.onIncrement}
+        onDelete={this.props.onDelete}
+        counter={counter}
+    />
+))}
 ...
 ```
 
