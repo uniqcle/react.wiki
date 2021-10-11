@@ -442,7 +442,7 @@ return(
 
 ### Raising and Handling Events
 
-> ```counts.jsx```
+> without parameters. ```counts.jsx```
 
 ```js
 export default class Counts extends Component{
@@ -485,46 +485,58 @@ export default class Counts extends Component{
 ...
 ```
 
-> Raising and Handling Events with parameters
+> with parameters.
 
 ```js
+import React, { Component } from 'react';
+import Counter from './counter'
+
+class Counters extends Component {
     state = {
         counters: [
-            {id: 1, value: 4}, 
-            {id: 2, value: 0}, 
-            {id: 3, value: 3}, 
-            {id: 4, value: 0}, 
+            { id: 1, value: 4 },
+            { id: 2, value: 2 },
+            { id: 3, value: 43 },
+            { id: 4, value: 7 },
         ]
     }
 
-    handleDelete = (counterId) => {
-        console.log( 'handleDelete called', counterId)
+    handleDelete = (counter) => {
+        console.log('handleDelete', counter)
+        const filtered = this.state.counters.filter(item => {
+            return item.id !== counter.id
+        })
+
+        this.setState({ counters: filtered })
     }
 
-    render(){
-        return(
+    render() {
+        return (
             <>
-            {this.state.counters.map( counter => (
-                <Count 
-                onDelete={this.handleDelete}
-                key={counter.id} 
-                counter={counter}
-                selected
-                />
-            ) )}
+                {this.state.counters.map(counter => (
+                    <Counter
+                        key={counter.id}
+                        onDelete={this.handleDelete}
+                        counter={counter}
+                    />
+                ))}
             </>
-        )
+        );
     }
+}
+
+export default Counters;
 ```
 
-> count
+> ```counter.jsx```
 
 ```js
 ...
-            <button
-            onClick={ () => this.props.onDelete( this.props.counter.id ) }
-            className="btn btn-danger sm-2 m-2">Delete
-            </button>
+<button
+    onClick={ () => this.props.onDelete(this.props.counter) }
+    className="btn btn-danger sm-2 m-2">
+    Delete
+</button>
 ...
 ```
 
