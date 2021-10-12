@@ -5,6 +5,7 @@
 * [Rendering](https://github.com/uniqcle/react/wiki/Rendering)
 * [Class Component](https://github.com/uniqcle/react/wiki/Class-Component)
 * [Functional Component](https://github.com/uniqcle/react/wiki/Functional-Component)
+* [Lifecycle Hooks](https://github.com/uniqcle/react/wiki/Lifecycle-Hooks)
 * [CSS](https://github.com/uniqcle/react/wiki/css)
 
 </details>
