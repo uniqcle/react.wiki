@@ -1,6 +1,6 @@
 - [Functional Component Template]()
 - [Stateless Functional Component]()
-- [Destructuring Arguments]()
+- [Destructuring Arguments](https://github.com/uniqcle/react/wiki/Functional-Component#destructuring-arguments)
 
 
 ### Functional Component Template
@@ -207,3 +207,59 @@ const Navbar = ({ totalCheckers }) => {
         <>
 ...
 ```
+
+<details>
+<summary>Destructing Arguments</summary>
+
+```js
+import React, { Component } from 'react';
+import Checker from './checker'
+
+class Checkers extends Component {
+
+    render() {
+        const { checkers, onIncrement, onDelete, onReset, checker } = this.props
+
+        if (checkers.length === 0) return <p>There are no checkers</p>
+
+        return (
+            <>
+
+                <table className="table table-hover table-sm">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Title</th>
+                            <th scope="col">Value</th>
+                            <th scope="col"></th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {this.props.checkers.map(checker => (
+                            <Checker
+                                key={checker.id}
+                                onIncrement={onIncrement}
+                                onDelete={onDelete}
+                                onReset={onReset}
+                                checker={checker}
+                            />
+                        ))}
+
+
+                    </tbody>
+                </table>
+
+                <button
+                    onClick={() => onReset()}
+                    className="btn btn-dark btn-sm">Reset</button>
+
+            </>
+        );
+    }
+}
+
+export default Checkers;
+```
+
+</details>
