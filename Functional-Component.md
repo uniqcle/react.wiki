@@ -191,3 +191,19 @@ const Navbar = (props) => {
 
 export default Navbar;
 ```
+
+### Destructuring Arguments
+
+```js
+//parent
+...
+<Navbar totalCheckers={this.state.counters.filter(c => c.value > 0).length} />
+<main className="container">
+...
+//children
+...
+const Navbar = ({ totalCheckers }) => {
+    return (
+        <>
+...
+```
