@@ -665,6 +665,25 @@ class App extends Component {
     />
 ))}
 ...
+
+// counter.jsx
+...
+<span className={this.setClassBadge()} style={this.styles.stylesBtn}>{this.formatCount()}</span>
+
+<button
+    onClick={() => this.props.onIncrement(this.props.counter)}
+    className="btn btn-primary">
+    Click
+</button>
+
+<button
+    onClick={() => this.props.onDelete(this.props.counter)}
+    className="btn btn-danger sm-2 m-2">
+    Delete
+</button>
+
+{this.state.tags.length === 0 && "Please, create a new tag!"}
+...
 ```
 
 <details>
