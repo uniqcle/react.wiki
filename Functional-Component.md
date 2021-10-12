@@ -164,3 +164,26 @@ export default Cart;
 ```
 
 </details>
+
+
+### Stateless Functional Component
+
+```js
+//Stateless Function Component. sfc->
+const Navbar = (props) => {
+    return (
+        <>
+
+            <nav className="navbar navbar-light bg-light">
+                <div className="container-fluid">
+                    <a className="navbar-brand" href="#">Navbar</a>
+
+                    <h3>Example heading <span class="badge badge-secondary">{props.totalCheckers}</span></h3>
+                </div>
+            </nav>
+        </>
+    );
+}
+
+export default Navbar;
+```
