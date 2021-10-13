@@ -26,6 +26,8 @@ App - Mounted
 
 ### Updated Phase
 
+the state or props of a component changes
+
 ```
 Updating Phase
 
