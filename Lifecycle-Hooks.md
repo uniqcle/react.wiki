@@ -12,7 +12,20 @@ Unmount // removed from the DOM
 componentWillUnmount
 ```
 
+### Mounting Phase
 ```this.setState()``` can only be called when a component is rendered and placed in the DOM.
+
+```
+Mounting Phase
+
+App - Contstructor
+App - Rendered 
+Navbar - Rendered 
+Checkers - Rendered 
+Checker - Rendered
+App - Mounted
+```
+
 
 ### Life Cycle 
 
