@@ -49,6 +49,17 @@ App - Updated
   }
 ```
 
+### Unmounting Phase
+
+Called just before a component is removed from the DOM. 
+
+```js
+...
+    componentWillUnmount() {
+        console.log('Checker - Unmount')
+    }
+```
+
 ### Life Cycle 
 
 ```js
