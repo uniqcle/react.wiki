@@ -24,6 +24,29 @@ Checker - Rendered
 App - Mounted
 ```
 
+### Updated Phase
+
+```
+Updating Phase
+
+App - Rendered 
+Navbar - Rendered 
+Checkers - Rendered 
+Checker - Rendered
+App - Updated
+```
+
+```js
+...
+  componentDidUpdate(prevProps, prevState) {
+    console.log('App - Updated')
+    console.log(prevProps)
+    console.log(prevState)
+    // if (prevState.counter.value !== this.state.counter.value)
+    //ajax call
+
+  }
+```
 
 ### Life Cycle 
 
