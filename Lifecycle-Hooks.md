@@ -53,6 +53,15 @@ App - Updated
 
 Called just before a component is removed from the DOM. 
 
+```
+App - Rendered 
+Navbar - Rendered 
+Checkers - Rendered 
+Checker - Rendered
+Checker - Unmount
+App - Updated
+```
+
 ```js
 ...
     componentWillUnmount() {
