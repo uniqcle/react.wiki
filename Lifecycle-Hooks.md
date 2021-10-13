@@ -12,6 +12,7 @@ Unmount // removed from the DOM
 componentWillUnmount
 ```
 
+```this.setState()``` can only be called when a component is rendered and placed in the DOM.
 
 ### Life Cycle 
 
