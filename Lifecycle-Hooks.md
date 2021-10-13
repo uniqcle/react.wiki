@@ -44,7 +44,6 @@ App - Updated
     console.log(prevState)
     // if (prevState.counter.value !== this.state.counter.value)
     //ajax call
-
   }
 ```
 
