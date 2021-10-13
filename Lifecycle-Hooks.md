@@ -16,8 +16,6 @@ componentWillUnmount
 ```this.setState()``` can only be called when a component is rendered and placed in the DOM.
 
 ```
-Mounting Phase
-
 App - Contstructor
 App - Rendered 
 Navbar - Rendered 
