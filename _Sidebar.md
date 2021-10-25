@@ -39,7 +39,7 @@
 <details>
 <summary>Advanced</summary>
 
-* [PropTypes]()
+* [PropTypes](https://github.com/uniqcle/react/wiki/PropTypes)
 
 </details>
 
