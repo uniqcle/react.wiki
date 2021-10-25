@@ -36,6 +36,12 @@
 
 </details>
 
+<details>
+<summary>Advanced</summary>
+
+* [PropTypes]()
+
+</details>
 
 <details>
 <summary>Redux</summary>
