@@ -15,4 +15,5 @@ Pagination.propTypes = {
 export default Pagination;
 ```
 ```https://www.npmjs.com/package/prop-types```
+
 ```https://ru.reactjs.org/docs/typechecking-with-proptypes.html```
