@@ -42,6 +42,16 @@ return (
 </div>
 ```
 
+```navbar.js```
+```js
+import {Link} from 'react-router-dom'
+...
+<ul>
+  <li>
+   <Link to="/">Home</Link>
+  </li>
+...
+```
 
 <details>
 <summary>MPA</summary>
