@@ -1,11 +1,6 @@
 ### Routing
 
 ```
-npm install react-router
-npm install react-router-dom
-```
-
-//install
 plugin Auto Import - ES6, TS, JSX, TSX
 react-router-dom@4.3.1
 ``
