@@ -32,6 +32,9 @@ return (
   </div>
 );
 ...
+```
+```js
+...
 <div className="content">
   <Switch >                                      // use switch
   <Route path="/products" component={Products} />
