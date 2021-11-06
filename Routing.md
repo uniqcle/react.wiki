@@ -5,6 +5,49 @@ npm install react-router
 npm install react-router-dom
 ```
 
+//install
+plugin Auto Import - ES6, TS, JSX, TSX
+react-router-dom@4.3.1
+``
+
+> ```index.js```
+
+```js
+...
+import {BrowserRouter} from 'react-router-dom'
+...
+  <BrowserRouter>
+      <App />
+  </BrowserRouter>
+...
+```
+> ```App.js```
+```js
+import {Route, Switch} from 'react-router-dom; 
+... 
+return (
+  <div>
+    <NavBar />
+    <div className="content">
+      <Route path="/products" component={Products} />
+      <Route path="/posts" component={Posts} />
+      <Route path="/admin" component={Dashboard} />
+      <Route path="/" exact component={Home} />   //use exact
+    </div>
+  </div>
+);
+...
+<div className="content">
+  <Switch >                                      // use switch
+  <Route path="/products" component={Products} />
+  <Route path="/posts" component={Posts} />
+  <Route path="/admin" component={Dashboard} />
+  <Route path="/"  component={Home} />
+  </Switch>
+</div>
+```
+
+
 <details>
 <summary>MPA</summary>
 
