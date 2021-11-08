@@ -7,9 +7,6 @@ const {
   Link
 } = ReactRouterDOM
 
-// A simple data API that will be used to get the data for our
-// components. On a real website, a more robust data fetching
-// solution would be more appropriate.
 const PlayerAPI = {
   players: [
     { number: 1, name: "Ben Blocker", position: "G" },
@@ -26,8 +23,6 @@ const PlayerAPI = {
   }
 }
 
-// The FullRoster iterates over all of the players and creates
-// a link to their profile page.
 const FullRoster = () => (
   <div>
     <ul>
@@ -42,9 +37,6 @@ const FullRoster = () => (
   </div>
 )
 
-// The Player looks up the player using the number parsed from
-// the URL's pathname. If no player is found with the given
-// number, then a "player not found" message is displayed.
 const Player = (props) => {
   const player = PlayerAPI.get(
     parseInt(props.match.params.number, 10)
