@@ -199,14 +199,15 @@ ReactDOM.render((
   <Route path="/" exact component={Home} />
 </Switch>
 ...
-
+```
+```js
 //Route params 
 ...
 <Route path="/products/:id" component={ProductDetails} />
 ...
 <h1>Product Details - {this.props.match.params.id} </h1>
-
-
+```
+```js
 //Optional Params
 <Route path="/posts/:year?/:month?" component={Posts} />
 ...
