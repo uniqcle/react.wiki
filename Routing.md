@@ -190,7 +190,7 @@ ReactDOM.render((
 ### Passing Props
 
 ```js
-//history, location, match + custom props
+//Passing route props history, location, match + custom props
 ...
 <Switch>
   <Route path="/products" render={(props) => <Products  {...props} sortBy="newest" />} />
@@ -199,24 +199,24 @@ ReactDOM.render((
   <Route path="/" exact component={Home} />
 </Switch>
 ...
-```
 
-> ```App.js```
-
-```js
+//Route params 
 ...
 <Route path="/products/:id" component={ProductDetails} />
 ...
-```
-
-> ```ProductDetails.js```
-
-```js
-...
 <h1>Product Details - {this.props.match.params.id} </h1>
+
+
+//Optional Params
+<Route path="/posts/:year?/:month?" component={Posts} />
+...
+const Posts = ({match}) => {
+  return (
+    <div>
+      <h1>Posts</h1>
+      Year: {match.params.year} , Month: {match.params.month}
 ...
 ```
-
 
 
 <details>
