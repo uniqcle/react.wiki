@@ -201,6 +201,22 @@ ReactDOM.render((
 ...
 ```
 
+> ```App.js```
+
+```js
+...
+<Route path="/products/:id" component={ProductDetails} />
+...
+```
+
+> ```ProductDetails.js```
+
+```js
+...
+<h1>Product Details - {this.props.match.params.id} </h1>
+...
+```
+
 
 
 <details>
