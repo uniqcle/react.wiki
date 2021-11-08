@@ -1,3 +1,64 @@
+### Routing
+
+```
+plugin Auto Import - ES6, TS, JSX, TSX
+react-router-dom@4.3.1
+```
+
+> ```index.js```
+
+```js
+...
+import {BrowserRouter} from 'react-router-dom'
+...
+  <BrowserRouter>
+      <App />
+  </BrowserRouter>
+...
+```
+> ```App.js```
+```js
+import {Route, Switch} from 'react-router-dom; 
+... 
+return (
+  <div>
+    <NavBar />
+    <div className="content">
+      <Route path="/products" component={Products} />
+      <Route path="/posts" component={Posts} />
+      <Route path="/admin" component={Dashboard} />
+      <Route path="/" exact component={Home} />   //use exact
+    </div>
+  </div>
+);
+...
+```
+```js
+...
+<div className="content">
+  <Switch >                                      // use switch
+  <Route path="/products" component={Products} />
+  <Route path="/posts" component={Posts} />
+  <Route path="/admin" component={Dashboard} />
+  <Route path="/"  component={Home} />
+  </Switch>
+</div>
+```
+
+```navbar.js```
+```js
+import {Link} from 'react-router-dom'
+...
+<ul>
+  <li>
+   <Link to="/">Home</Link>
+  </li>
+...
+```
+
+<details>
+<summary>Structure</summary>
+
 ```js
 // For this demo, we are using the UMD build of react-router-dom
 const {
@@ -124,64 +185,23 @@ ReactDOM.render((
 
 ```
 
+</details>
 
-### Routing
-
-```
-plugin Auto Import - ES6, TS, JSX, TSX
-react-router-dom@4.3.1
-```
-
-> ```index.js```
+### Passing Props
 
 ```js
+//history, location, match + custom props
 ...
-import {BrowserRouter} from 'react-router-dom'
-...
-  <BrowserRouter>
-      <App />
-  </BrowserRouter>
-...
-```
-> ```App.js```
-```js
-import {Route, Switch} from 'react-router-dom; 
-... 
-return (
-  <div>
-    <NavBar />
-    <div className="content">
-      <Route path="/products" component={Products} />
-      <Route path="/posts" component={Posts} />
-      <Route path="/admin" component={Dashboard} />
-      <Route path="/" exact component={Home} />   //use exact
-    </div>
-  </div>
-);
-...
-```
-```js
-...
-<div className="content">
-  <Switch >                                      // use switch
-  <Route path="/products" component={Products} />
+<Switch>
+  <Route path="/products" render={(props) => <Products  {...props} sortBy="newest" />} />
   <Route path="/posts" component={Posts} />
   <Route path="/admin" component={Dashboard} />
-  <Route path="/"  component={Home} />
-  </Switch>
-</div>
+  <Route path="/" exact component={Home} />
+</Switch>
+...
 ```
 
-```navbar.js```
-```js
-import {Link} from 'react-router-dom'
-...
-<ul>
-  <li>
-   <Link to="/">Home</Link>
-  </li>
-...
-```
+
 
 <details>
 <summary>MPA</summary>
