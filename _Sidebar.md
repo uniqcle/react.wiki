@@ -7,12 +7,6 @@
 * [Functional Component](https://github.com/uniqcle/react/wiki/Functional-Component)
 * [Lifecycle Hooks](https://github.com/uniqcle/react/wiki/Lifecycle-Hooks)
 * [CSS](https://github.com/uniqcle/react/wiki/css)
-
-</details>
-
-<details>
-<summary>Routing</summary>
-
 * [Routing](https://github.com/uniqcle/react/wiki/Routing)
 
 </details>
