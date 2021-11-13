@@ -207,15 +207,27 @@ ReactDOM.render((
 ...
 <h1>Product Details - {this.props.match.params.id} </h1>
 ```
+
+```
+http://localhost:3000/posts/2018/05?sortBy=newest&approved=true
+npm i query-string@6.1.0
+```
+
 ```js
 //Optional Params
 <Route path="/posts/:year?/:month?" component={Posts} />
 ...
-const Posts = ({match}) => {
+import queryString from 'query-string'
+
+const Posts = ({ match, location }) => {
+  const {sortBy} = queryString.parse( location.search )
+  
   return (
     <div>
       <h1>Posts</h1>
-      Year: {match.params.year} , Month: {match.params.month}
+      Year: {match.params.year}, Month: {match.params.month}
+      <div>{sortBy}</div>
+    </div>
 ...
 ```
 
