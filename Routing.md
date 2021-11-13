@@ -18,30 +18,17 @@ import {BrowserRouter} from 'react-router-dom'
 ```
 > ```App.js```
 ```js
-import {Route, Switch} from 'react-router-dom; 
-... 
-return (
-  <div>
-    <NavBar />
-    <div className="content">
-      <Route path="/products" component={Products} />
-      <Route path="/posts" component={Posts} />
-      <Route path="/admin" component={Dashboard} />
-      <Route path="/" exact component={Home} />   //use exact
-    </div>
-  </div>
-);
+import {Route, Switch, Redirect} from 'react-router-dom'
 ...
-```
-```js
-...
-<div className="content">
-  <Switch >                                      // use switch
-  <Route path="/products" component={Products} />
-  <Route path="/posts" component={Posts} />
+<Switch >
+  <Route path="/products/:id" component={ ProductDetails} />
+  <Route path="/posts/:year?/:month?" component={Posts} />
   <Route path="/admin" component={Dashboard} />
-  <Route path="/"  component={Home} />
-  </Switch>
+  <Redirect from="/messages" to="/posts" />
+  <Route path="/not-found" component={NotFound} />
+  <Route path="/" exact component={Home} />
+  <Redirect to="/not-found" />
+</Switch>
 </div>
 ```
 
