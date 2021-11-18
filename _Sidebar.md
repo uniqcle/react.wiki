@@ -8,6 +8,7 @@
 * [Lifecycle Hooks](https://github.com/uniqcle/react/wiki/Lifecycle-Hooks)
 * [CSS](https://github.com/uniqcle/react/wiki/css)
 * [Routing](https://github.com/uniqcle/react/wiki/Routing)
+* [Forms](https://github.com/uniqcle/react/wiki/Forms)
 
 </details>
 
