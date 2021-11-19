@@ -1,3 +1,58 @@
+```js
+import { createStore } from './createStore'
+import { rootReducer } from './redux/rootReducer'
+...
+let store = createStore(rootReducer, 0);
+window.store = store;
+
+store.dispatch({ type: 'INCREMENT' })
+store.getState();
+```
+> ```createStore.js```
+
+```js
+export function createStore(rootReducer, initialState) {
+    let state = rootReducer(initialState, { type: '__INIT__' })
+    const subscribers = []
+
+    return {
+        //action={type:'INCREMENT'}
+        dispatch(action) {
+            state = rootReducer(state, action)
+            subscribers.forEach(sub => sub())
+        },
+        subscribe(callback) {
+            subscribers.push(callback)
+        },
+        getState() {
+            return state;
+        }
+    }
+}
+```
+> ```rootReducer.js```
+```js
+export function rootReducer(state, action) {
+    if (action.type === 'INCREMENT') {
+        return state + 1;
+
+    } else if (action.type === 'DECREMENT') {
+        return state - 1
+    }
+    return state;
+}
+```
+
+
+
+
+
+
+
+
+
+
+
 ### Installing
 ```js
 npm install redux
