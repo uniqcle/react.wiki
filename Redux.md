@@ -27,9 +27,9 @@ const cashReducer = (state = defaultState, action) => {
 const store = createStore(cashReducer ); 
 ...
 
-    <Provider store={store}>
-      <App />
-    </Provider>
+<Provider store={store}>
+  <App />
+</Provider>
 ```
 
 > ```App.js```
