@@ -1,3 +1,14 @@
+### Installing
+```js
+npm install redux
+npm install react-redux
+npm install @reduxjs/toolkit
+```
+
+
+<details>
+<summary> JS Redux </summary>
+
 ```js
 import { createStore } from './createStore'
 import { rootReducer } from './redux/rootReducer'
@@ -43,6 +54,7 @@ export function rootReducer(state, action) {
 }
 ```
 
+</details>
 
 
 
@@ -53,12 +65,7 @@ export function rootReducer(state, action) {
 
 
 
-### Installing
-```js
-npm install redux
-npm install react-redux
-npm install @reduxjs/toolkit
-```
+
 
 ### Configuring
 
