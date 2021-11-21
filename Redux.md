@@ -1,6 +1,4 @@
-
-<details>
-<summary> Simple React Redux </summary>
+### Simple React Redux  
 
 > ```index.jsx```
 
@@ -65,8 +63,7 @@ const App = () => {
 
 export default App
 ```
-
-</details>
+ 
 
 
 <details>
