@@ -5,6 +5,89 @@ npm install react-redux
 npm install @reduxjs/toolkit
 ```
 
+<details>
+<summary> React Redux </summary>
+
+> ```index.jsx```
+
+```js
+import {createStore} from 'redux'
+import {Provider} from 'react-redux'
+
+const defaultState = {
+  cash: 5
+}
+
+const cashReducer = (state = defaultState, action) => {
+  
+  switch (action.type) {
+    case "ADD_CASH":
+      return {...state, cash: state.cash + action.payload}
+      
+    case "GET_CASH":
+      return {...state, cash: state.cash - action.payload}
+
+    default:
+      return state; 
+  }
+}
+
+const customerReducer = (state = defaultState, action) => {
+  
+  switch (action.type) {
+    case "ADD_CUSTOMER":
+      return {...state, cash: state.cash + action.payload}
+      
+    case "GET_CUSTOMER":
+      return {...state, cash: state.cash - action.payload}
+
+    default:
+      return state; 
+  }
+}
+
+const store = createStore(cashReducer ); 
+...
+
+    <Provider store={store}>
+      <App />
+    </Provider>
+```
+
+> ```App.js```
+
+```js
+import {useDispatch, useSelector} from 'react-redux'
+
+const App = () => {
+
+  const dispatch = useDispatch();
+  const cash = useSelector(state => state.cash);
+  
+
+  const addCash = cash => {
+    dispatch({type:"ADD_CASH", payload: cash})
+  }
+
+
+  const getCash = cash => {
+    dispatch({type: "GET_CASH", payload: cash})
+  }
+  
+  return (
+    <>
+      <h1>{cash}</h1>
+      <button onClick={() => addCash(1)}> + </button>
+      <button onClick={() => getCash(1)}> - </button>
+    </>
+  )
+}
+
+export default App
+```
+
+</details>
+
 
 <details>
 <summary> JS Redux </summary>
