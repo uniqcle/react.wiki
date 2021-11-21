@@ -64,10 +64,8 @@ export function rootReducer(state, action) {
 
 
 
-
-
-
-### Configuring
+<details>
+<summary> Configuring </summary>
 
 > ```index.js```
 ```js
@@ -241,3 +239,5 @@ export default function DataDesk(){
 
 }
 ```
+
+</details>
