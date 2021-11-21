@@ -78,51 +78,155 @@ export default App
 
 <details>
 <summary> JS Redux </summary>
+ 
+> ```index.js```
 
 ```js
-import { createStore } from './createStore'
-import { rootReducer } from './redux/rootReducer'
+import { Provider } from "react-redux";
+import { store } from "./store";
 ...
-let store = createStore(rootReducer, 0);
-window.store = store;
-
-store.dispatch({ type: 'INCREMENT' })
-store.getState();
+<Provider store={store}>
+  <App />
+</Provider>
 ```
-> ```createStore.js```
+
+> ```/store/index.js```
 
 ```js
-export function createStore(rootReducer, initialState) {
-    let state = rootReducer(initialState, { type: '__INIT__' })
-    const subscribers = []
+import { createStore, combineReducers } from "redux";
+import { cashReducer } from "./cashReducer";
+import { customersReducer } from "./customersReducer";
+import { composeWithDevTools } from "redux-devtools-extension";
 
-    return {
-        //action={type:'INCREMENT'}
-        dispatch(action) {
-            state = rootReducer(state, action)
-            subscribers.forEach(sub => sub())
-        },
-        subscribe(callback) {
-            subscribers.push(callback)
-        },
-        getState() {
-            return state;
-        }
-    }
-}
+const rootReducer = combineReducers({
+  cash: cashReducer,
+  customers: customersReducer,
+});
+
+export const store = createStore(rootReducer, composeWithDevTools());
 ```
-> ```rootReducer.js```
+
+> ```/store/cashReducer.jsx```
+
 ```js
-export function rootReducer(state, action) {
-    if (action.type === 'INCREMENT') {
-        return state + 1;
+const defaultState = {
+  cash: 5,
+};
 
-    } else if (action.type === 'DECREMENT') {
-        return state - 1
-    }
-    return state;
-}
+export const cashReducer = (state = defaultState, action) => {
+  switch (action.type) {
+    case "ADD_CASH":
+      return { ...state, cash: state.cash + action.payload };
+
+    case "GET_CASH":
+      return { ...state, cash: state.cash - action.payload };
+
+    default:
+      return state;
+  }
+};
 ```
+
+> ```/store/customerReducer.jsx```
+
+```js
+const defaultState = {
+  customers: [],
+};
+
+const ADD_CUSTOMER = "ADD_CUSTOMER";
+const REMOVE_CUSTOMER = "REMOVE_CUSTOMER";
+
+export const customersReducer = (state = defaultState, action) => {
+  switch (action.type) {
+    case ADD_CUSTOMER:
+      return {
+        ...state,
+        customers: [...state.customers, action.payload],
+      };
+
+    case REMOVE_CUSTOMER:
+      return {
+        ...state,
+        customers: state.customers.filter(
+          (customer) => customer.id !== action.payload
+        ),
+      };
+
+    default:
+      return state;
+  }
+};
+
+export const addCustomerAction = (payload) => ({ type: ADD_CUSTOMER, payload });
+export const removeCustomerAction = (payload) => ({
+  type: REMOVE_CUSTOMER,
+  payload,
+});
+```
+
+> ```App.js```
+
+```js
+import { useDispatch, useSelector } from "react-redux";
+import {
+  addCustomerAction,
+  removeCustomerAction,
+} from "./store/customersReducer";
+
+function App() {
+  const cash = useSelector((state) => state.cash.cash);
+  const customers = useSelector((state) => state.customers.customers);
+  const dispatch = useDispatch();
+
+  const getCash = (cash) => {
+    dispatch({ type: "GET_CASH", payload: cash });
+  };
+  const addCash = (cash) => {
+    dispatch({ type: "ADD_CASH", payload: cash });
+  };
+
+  const addCustomer = (name) => {
+    const customer = {
+      name,
+      id: Date.now(),
+    };
+    dispatch(addCustomerAction(customer));
+  };
+
+  const removeCustomer = (customer) => {
+    console.log(customer);
+    dispatch(removeCustomerAction(customer.id));
+  };
+
+  return (
+    <div className="App">
+      <h3>${cash}</h3>
+      <div>
+        {customers.length > 0 ? (
+          <div>
+            {customers.map((customer) => (
+              <div key={customer.id} onClick={() => removeCustomer(customer)}>
+                {customer.name}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div>There are no customers.</div>
+        )}
+
+        <button onClick={() => addCash(1)}> + </button>
+        <button onClick={() => getCash(1)}> - </button>
+
+        <button onClick={() => addCustomer(prompt())}>ADD CUSTOMER</button>
+      </div>
+    </div>
+  );
+}
+
+export default App;
+```
+
 
 </details>
 
