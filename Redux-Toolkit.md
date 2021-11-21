@@ -6,7 +6,7 @@ npm install @reduxjs/toolkit
 ```
 
 <details>
-<summary> React Redux </summary>
+<summary> Simple React Redux </summary>
 
 > ```index.jsx```
 
