@@ -5,19 +5,6 @@ npm install react-redux
 npm install @reduxjs/toolkit
 ```
 
-> installing Redux DevTools 
-
-```
-npm i redux-devtools-extension
-Chrome Extenstion Redux DevTools
-```
-```js
-import { composeWithDevTools } from 'redux-devtools-extension';
-...
-export const store = createStore(rootReducer, composeWithDevTools() );
-```
-
-
 
 <details>
 <summary> Simple React Redux </summary>
@@ -324,3 +311,18 @@ export default function DataDesk(){
 ```
 
 </details>
+
+
+
+### installing Redux DevTools 
+
+```
+npm i redux-devtools-extension
+Chrome Extenstion Redux DevTools
+```
+```js
+import { composeWithDevTools } from 'redux-devtools-extension';
+...
+export const store = createStore(rootReducer, composeWithDevTools() );
+```
+
