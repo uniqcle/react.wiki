@@ -2,44 +2,54 @@
 
 ```js
 class LoginForm extends Component {
+  state = {
+    account: {
+      username: "",
+      password: "",
+    },
+  };
 
-    username = React.createRef();
+  username = React.createRef();
 
-    // componentDidMount() {
-    //     this.username.current.focus();
-    // }
+  handleSubmit = (e) => {
+    e.preventDefault();
+    const username = this.username.current.value;
+    console.log("submitted ", username);
+  };
 
-    handleSubmit = e => {
-        e.preventDefault();
+  handleChange = (e) => {
+    const account = { ...this.state.account };
+    account.username = e.currentTarget.value;
+    this.setState({ account });
+  };
 
-        // call the server
-        const username = this.username.current.value;
-        console.log('submitted', username)
-    }
-
-    render() {
-        return (
-            <>
-
-                <div>
-                    <h1>Login</h1>
-                    <form onSubmit={this.handleSubmit}>
-                        <div className="form-group">
-                            <label htmlFor="username ">Username</label>
-                            <input autoFocus ref={this.username} id="username" type="text" className="form-control" />
-                            </div>
-                        <div className="form-group">
-                            <label htmlFor="password">Password</label>
-                            <input id="password" type="text" className="form-control" />
-                            </div>
-                        <button className="btn btn-primary">Login</button>
-                    </form>
-                </div>
-
-
-            </>
-        )
-    }
+  render() {
+    return (
+      <>
+        <form onSubmit={this.handleSubmit}>
+          <div className="form-group">
+            <label for="username">Username</label>
+            <input
+              type="text"
+              className="form-control"
+              id="username"
+              value={this.state.account.username}
+              onChange={this.handleChange}
+              ref={this.username}
+              autoFocus
+            />
+          </div>
+          <div className="form-group">
+            <label for="password">Password</label>
+            <input type="password" className="form-control" id="password" />
+          </div>
+          <button type="submit" className="btn btn-primary">
+            Submit
+          </button>
+        </form>
+      </>
+    );
+  }
 }
 
 export default LoginForm;
