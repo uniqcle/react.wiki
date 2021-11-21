@@ -77,7 +77,7 @@ export default App
 
 
 <details>
-<summary> JS Redux </summary>
+<summary> Combined Redux Reducers </summary>
  
 > ```index.js```
 
