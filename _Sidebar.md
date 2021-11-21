@@ -41,6 +41,8 @@
 <details>
 <summary>Redux</summary>
 
-* [Redux Toolkit](https://github.com/uniqcle/react/wiki/Redux-Toolkit)
+* [Install/Config](https://github.com/uniqcle/react/wiki/Install---Config)
+* [Redux](https://github.com/uniqcle/react/wiki/Redux)
+* [```@reduxjs/toolkit```](https://github.com/uniqcle/react/wiki/@reduxjs-toolkit)
 
 </details>
