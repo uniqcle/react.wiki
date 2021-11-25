@@ -72,8 +72,15 @@ npm i joi-browser@13.4
 ```
 ```js
 import Joi from 'joi-browser'
-...
 
+class LoginForm extends Component {
+  state = {
+    account: {
+      username: "",
+      password: "",
+    },
+    errors: {},
+  };
 schema = {
   username: Joi.string().required().label("Username"),
   password: Joi.string().required().label("Password")
