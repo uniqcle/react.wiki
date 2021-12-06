@@ -12,12 +12,6 @@
 
 </details>
 
-<details>
-<summary>Forms</summary>
-
-* [Get Data from Forms](https://github.com/uniqcle/react/wiki/Get-Data-from-Forms)
-
-</details>
 
 <details>
 <summary>Hooks</summary>
