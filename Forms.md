@@ -1,6 +1,6 @@
 * [Login Form](https://github.com/uniqcle/react/wiki/Forms#login-form)
 * [Validate with Joi](https://github.com/uniqcle/react/wiki/Forms#validate-with-joi)
-* [Get Data from Forms]()
+* [Get Data from Forms](https://github.com/uniqcle/react/wiki/Forms#get-data-from-forms)
 
 ### Login Form
 
