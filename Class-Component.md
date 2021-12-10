@@ -63,7 +63,11 @@ class Counter extends React.Component {
 
                 <span style={this.styles} className={this.getBadgeClasses()}>{this.formatCount()}</span>
 
-                <button onClick={() => this.handleIncrement({ product: 1 })} className="btn btn-secondary btn-sm">Increment</button>
+                <button
+                    onClick={() => this.handleIncrement({ product: 1 })}
+                    className="btn btn-secondary btn-sm">
+                    Increment
+                </button>
 
                 {this.state.tags.length === 0 && "Please, create a tags"}
                 {this.renderTags()}
