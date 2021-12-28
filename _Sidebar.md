@@ -31,6 +31,7 @@
 
 * [PropTypes](https://github.com/uniqcle/react/wiki/PropTypes)
 * [Toastify](https://github.com/uniqcle/react/wiki/Toastify)
+* [Sentry](https://github.com/uniqcle/react/wiki/Sentry)
 
 </details>
 
