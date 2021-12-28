@@ -30,6 +30,7 @@
 <summary>Advanced</summary>
 
 * [PropTypes](https://github.com/uniqcle/react/wiki/PropTypes)
+* [Toastify](https://github.com/uniqcle/react/wiki/Toastify)
 
 </details>
 
