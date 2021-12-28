@@ -1,3 +1,7 @@
+```
+react-toastify@4.1
+```
+
 ```js
 ...
 import { ToastContainer } from 'react-toastify'
