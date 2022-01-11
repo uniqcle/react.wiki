@@ -23,7 +23,7 @@ npm add bootstrap@next
 npm i bootstrap@4.1.1 font-awesome@4.7.0
 ```
 
-### Deploy
+### Deploy Firebase
 
 ```js
 npm install -g firebase-tools //Поддержка CLI от Firebase
@@ -31,4 +31,12 @@ npm run build
 firebase login // login google
 firebase init  // configure
 firebase deploy
+```
+
+### Deploy Heroku
+
+```
+npm run build
+heroku cli //install
+heroku login
 ```
