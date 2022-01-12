@@ -36,7 +36,31 @@ firebase deploy
 ### Deploy Heroku
 
 ```
+//Production Builds
 npm run build
 heroku cli //install
 heroku login
+
+//MongoDB in the Cloud
+mlab.com
+mongodb+srv://user1:<password>@vidly.7g6sm.mongodb.net/test
+
+
+//Creating a Git Repo
+git init
+git add *
+git commit -m "first commit"
+
+//Deploy on heroku
+heroku create vidly-api-uniqcle // https://vidly-api-uniqcle.herokuapp.com/ | https://git.heroku.com/vidly-api-uniqcle.git
+git push heroku main
+heroku open 
+heroku logs //  'MongoNetworkError: failed to connect to server...
+
+//config/default.json
+heroku config:set vidly=mongodb+srv://user1:12345@vidly.7g6sm.mongodb.net/vidly
+ "db":"vidly"  //custom-environment-variables.json
+git add *
+git commit -m
+git push heroku main
 ```
