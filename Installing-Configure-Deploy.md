@@ -33,9 +33,9 @@ firebase init  // configure
 firebase deploy
 ```
 
-### Deploy Heroku
+### Heroku
 
-> Production Builds
+> Deploy back
 
 ```
 npm run build
