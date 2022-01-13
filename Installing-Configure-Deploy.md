@@ -33,7 +33,7 @@ firebase init  // configure
 firebase deploy
 ```
 
-### Deploy Heroku
+### Deploy Back Heroku
 
 ```
 //Production Builds
