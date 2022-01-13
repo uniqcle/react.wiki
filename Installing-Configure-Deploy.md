@@ -33,7 +33,7 @@ firebase init  // configure
 firebase deploy
 ```
 
-### Deploy Back Heroku
+### Deploy Heroku
 
 ```
 //Production Builds
@@ -55,7 +55,7 @@ git init
 git add *
 git commit -m "first commit"
 
-//Deploy on heroku
+//Deploy back on heroku
 heroku create vidly-api-uniqcle // https://vidly-api-uniqcle.herokuapp.com/ | https://git.heroku.com/vidly-api-uniqcle.git
 git push heroku main
 heroku open 
