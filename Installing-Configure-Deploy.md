@@ -38,6 +38,10 @@ firebase deploy
 ```
 //Production Builds
 npm run build
+
+npm i -g serve    //install light server for test
+serve -s  build   //test build
+
 heroku cli //install
 heroku login
 
