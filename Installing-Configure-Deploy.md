@@ -35,8 +35,9 @@ firebase deploy
 
 ### Deploy Heroku
 
+> Production Builds
+
 ```
-//Production Builds
 npm run build
 
 npm i -g serve    //install light server for test
@@ -67,4 +68,28 @@ heroku config:set vidly=mongodb+srv://user1:12345@vidly.7g6sm.mongodb.net/vidly
 git add *
 git commit -m
 git push heroku main
+```
+
+> Deploy front
+
+```js
+.env.production
+REACT_APP_API_URL=https://vidly-api-uniqcle.herokuapp.com/api
+
+//correct services
+
+//httpService.js
+axios.defaults.baseURL = process.env.REACT_APP_API_URL;
+
+npm run build
+serve -s build
+
+//need git add/commit 
+//heroku buildpack for create-react-app
+https://github.com/mars/create-react-app-buildpack
+
+heroku create  --buildpack https://github.com/mars/create-react-app-buildpack.git
+
+git push heroku main
+heroku open
 ```
