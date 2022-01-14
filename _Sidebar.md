@@ -11,19 +11,8 @@
 * [Forms](https://github.com/uniqcle/react/wiki/Forms)
 * [Calling Backend Services](https://github.com/uniqcle/react/wiki/Calling-Backend-Services)
 * [MongoDB](https://github.com/uniqcle/react/wiki/MongoDB)
-
-</details>
-
-
-<details>
-<summary>Hooks</summary>
-
-* [```useState```](https://github.com/uniqcle/react/wiki/useState)
-* [```useEffect()```](https://github.com/uniqcle/react/wiki/useEffect)
+* []()
 * [```useRef()```](https://github.com/uniqcle/react/wiki/useRef)
-* [```useMemo()```]()
-* [```useCallback()```]()
-* [```useContext()```]()
 
 </details>
 
