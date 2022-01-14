@@ -13,7 +13,9 @@ the side-effect runs after every rendering.
 import { useEffect } from 'react';
 function MyComponent() {
   useEffect(() => {
-    // Runs after EVERY rendering
+       // Runs after EVERY rendering
+      //componentDidMount
+     //componentDidUpdate
   });  
 }
 ```
