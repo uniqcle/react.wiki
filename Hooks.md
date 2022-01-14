@@ -1,5 +1,5 @@
 * [```useState```](https://github.com/uniqcle/react/wiki/Hooks#usestate)
-* [```useEffect```]()
+* [```useEffect```](https://github.com/uniqcle/react/wiki/Hooks#useeffect)
 * [Custom Hooks]()
 
 ### ```useState```
