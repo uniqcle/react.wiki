@@ -44,3 +44,16 @@ function MyComponent({ prop }) {
 }
 ```
 
+```componentWillUnmount```
+
+```js
+    useEffect(() => {
+        document.title = `${name} has clicked ${count} times!`
+
+        return () => {
+            // do something...
+            console.log('bye bye ')
+        }
+    }, []);
+    //componentWillUnmount
+```
