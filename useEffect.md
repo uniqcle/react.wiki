@@ -12,11 +12,11 @@ the side-effect runs after every rendering.
 ```js
 import { useEffect } from 'react';
 function MyComponent() {
-  useEffect(() => {
-       // Runs after EVERY rendering
-      //componentDidMount
-     //componentDidUpdate
-  });  
+    useEffect(() => {
+        document.title = `${name} has clicked ${count} times!`
+    });
+    //componentDidMount
+    //componentDidUpdate  
 }
 ```
 
