@@ -28,7 +28,7 @@ function Counter(props) {
 export default Counter;
 ```
 
-### ```useEffect()```
+### ```useEffect```
 
 > ```useEffect(callback[, dependencies]);```
 
