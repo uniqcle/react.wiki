@@ -40,11 +40,10 @@ the side-effect runs only when any depenendecy value changes. Analog ```componen
 ```js
 import { useEffect, useState } from 'react';
 function MyComponent({ prop }) {
-  const [state, setState] = useState('');
-  useEffect(() => {
-    // Runs ONCE after initial rendering
-    // and after every rendering ONLY IF `prop` or `state` changes
-  }, [prop, state]);
+    useEffect(() => {
+        document.title = `${name} has clicked ${count} times!`
+    }, [count]);
+    //componentDidUpdate
 }
 ```
 
