@@ -1,7 +1,7 @@
 * [```useState```](https://github.com/uniqcle/react/wiki/Hooks#usestate)
 * [```useEffect```](https://github.com/uniqcle/react/wiki/Hooks#useeffect)
 * [Custom Hooks](https://github.com/uniqcle/react/wiki/Hooks#custom-hooks)
-* [Fetching Data with Hooks]()
+* [Fetching Data with Hooks](https://github.com/uniqcle/react/wiki/Hooks#fetching-data-with-hooks)
 
 ### ```useState```
 
