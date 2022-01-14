@@ -26,10 +26,10 @@ the side-effect runs once after the initial rendering. Analog ```componentDidMou
 
 ```js
 import { useEffect } from 'react';
-function MyComponent() {
-  useEffect(() => {
-    // Runs ONCE after initial rendering
-  }, []);
+    useEffect(() => {
+        document.title = `${name} has clicked ${count} times!`
+    }, []);
+    //componentDidMount
 }
 ```
 
