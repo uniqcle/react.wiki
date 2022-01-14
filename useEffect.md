@@ -2,9 +2,7 @@
 
 ```useEffect``` позволяет управлять различными сопутствующими действиями в функциональном компоненте или то, что называется "side effects" (побочные эффекты), например, извлечение данных, ручное изменение структуры DOM, использование таймеров, логгирование и т.д.. То есть в ```useEffect``` выполняет те действия, которые мы не можем выполнить в основной части функционального компонента. Этот хук фактически служит той же цели, что методы жизненного цикла ```componentDidMount```, ```componentDidUpdate``` и ```componentWillUnmount``` в классах-компонентах.
 
-### Not provided
-
-every rendering.
+> every rendering.
 
 ```js
 import { useEffect } from 'react';
@@ -17,9 +15,7 @@ function MyComponent() {
 }
 ```
 
-### An empty array ```[]```
-
-Once after the initial rendering. ```componentDidMount()```
+> Once after the initial rendering. ```componentDidMount()```
 
 ```js
 import { useEffect } from 'react';
@@ -30,9 +26,7 @@ import { useEffect } from 'react';
 }
 ```
 
-### Has props or state values [prop1, prop2, ..., state1, state2]
-
-When any depenendecy value changes. ```componentDidUpdate```
+> any depenendecy value changes. ```componentDidUpdate```
 
 ```js
 import { useEffect, useState } from 'react';
@@ -44,7 +38,7 @@ function MyComponent({ prop }) {
 }
 ```
 
-```componentWillUnmount```
+> ```componentWillUnmount```
 
 ```js
     useEffect(() => {
