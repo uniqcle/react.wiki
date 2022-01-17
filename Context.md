@@ -1,4 +1,4 @@
-* [Context in Class Component]()
+* [Context in Class Component](https://github.com/uniqcle/react/wiki/Context#context-in-class-component)
 
 ### Context in Class Component
 
