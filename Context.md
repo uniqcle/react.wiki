@@ -71,7 +71,8 @@ class MovieList extends Component {
     static contextType = UserContext;
 
     componentDidMount() {
-        console.log(this.context)
+        let value = this.context
+        console.log(value)
     }
 
     render() {
