@@ -65,6 +65,8 @@ import React, { Component } from 'react';
 import UserContext from './userContext'
 
 class MovieList extends Component {
+    //1 way. 
+    static contextType = UserContext; 
 
     componentDidMount() {
         console.log(this.context)
@@ -80,7 +82,7 @@ class MovieList extends Component {
     }
 }
 
-//use in methods like componentDidMount
+//2 way. use in methods like componentDidMount
 MovieList.contextType = UserContext;
 
 export default MovieList;
