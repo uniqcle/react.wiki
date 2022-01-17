@@ -64,10 +64,11 @@ export default MoviePage;
 ```js
 import React, { Component } from 'react';
 import UserContext from './userContext'
+import MovieRow from './MovieRow'
 
 class MovieList extends Component {
     //1 way. 
-    static contextType = UserContext; 
+    static contextType = UserContext;
 
     componentDidMount() {
         console.log(this.context)
@@ -77,7 +78,7 @@ class MovieList extends Component {
         return (
             //use in render
             <UserContext.Consumer>
-                {userContext => <div> Movie List {userContext.name}</div>}
+                {userContext => <div> Movie List {userContext.name} <MovieRow /> </div>}
             </UserContext.Consumer>
         );
     }
@@ -90,3 +91,22 @@ export default MovieList;
 ```
 
 ### Context in Functional Components
+
+> ```MovieRow.jsx```
+
+```js
+import React, { useContext } from 'react';
+import UserContext from './userContext';
+
+function MovieRow(props) {
+    const currentUser = useContext(UserContext)
+
+    return (
+        <div>
+            {currentUser.name}
+        </div>
+    );
+}
+
+export default MovieRow;
+```
