@@ -1,1 +1,87 @@
 * [Context in Class Component]()
+
+### Context in Class Component
+
+> ```userContext.js```
+
+```js
+import React from 'react'
+
+const UserContext = React.createContext();
+UserContext.displayName = "UserContext";
+
+export default UserContext; 
+```
+
+> ```app.js```
+
+```js
+import React, { Component } from 'react';
+import MoviePage from './context/MoviePage'
+import UserContext from './context/userContext';
+
+class App extends Component {
+  state = {
+    currentUser: { name: "Uniqcle" }
+  }
+
+  render() {
+    return (
+      <UserContext.Provider value={this.state.currentUser}>
+        <div>
+          <MoviePage />
+        </div>
+      </UserContext.Provider>
+    );
+  }
+}
+
+export default App;
+```
+
+> ```MoviePage.jsx``` Skip this component
+
+```js
+import React, { Component } from 'react';
+import MovieList from './MovieList';
+
+class MoviePage extends Component {
+    render() {
+        return (
+            <div>
+                <MovieList />
+            </div>
+        );
+    }
+}
+
+export default MoviePage;
+```
+
+> ```MovieList.jsx```
+
+```js
+import React, { Component } from 'react';
+import UserContext from './userContext'
+
+class MovieList extends Component {
+
+    componentDidMount() {
+        console.log(this.context)
+    }
+
+    render() {
+        return (
+            //use in render
+            <UserContext.Consumer>
+                {userContext => <div> Movie List {userContext.name}</div>}
+            </UserContext.Consumer>
+        );
+    }
+}
+
+//use in methods like componentDidMount
+MovieList.contextType = UserContext;
+
+export default MovieList;
+```
