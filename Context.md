@@ -83,7 +83,7 @@ class MovieList extends Component {
 }
 
 //2 way. use in methods like componentDidMount
-MovieList.contextType = UserContext;
+//MovieList.contextType = UserContext;
 
 export default MovieList;
 ```
