@@ -1,6 +1,6 @@
 * [Context in Class Component](https://github.com/uniqcle/react/wiki/Context#context-in-class-component)
 * [Context in Functional Components](https://github.com/uniqcle/react/wiki/Context#context-in-functional-components)
-* [Updating the Context]()
+* [Updating the Context](https://github.com/uniqcle/react/wiki/Context#updating-the-context)
 
 ### Context in Class Component
 
