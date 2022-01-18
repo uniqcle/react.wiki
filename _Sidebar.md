@@ -13,12 +13,7 @@
 * [MongoDB](https://github.com/uniqcle/react/wiki/MongoDB)
 * [Hooks](https://github.com/uniqcle/react/wiki/Hooks)
 * [```useRef()```](https://github.com/uniqcle/react/wiki/useRef)
-
-</details>
-
-<details>
-<summary>Advanced</summary>
-
+* [Context](https://github.com/uniqcle/react/wiki/Context)
 * [PropTypes](https://github.com/uniqcle/react/wiki/PropTypes)
 * [Toastify](https://github.com/uniqcle/react/wiki/Toastify)
 * [Sentry](https://github.com/uniqcle/react/wiki/Sentry)
