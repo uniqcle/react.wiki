@@ -125,7 +125,7 @@ export default MovieRow;
   }
 
   state = {
-    currentUser: { name: "Uniqcle" }
+    currentUser: { name: null }
   }
 
   render() {
@@ -136,6 +136,7 @@ export default MovieRow;
       }>
         <div>
           <MoviePage />
+          <Login />
         </div>
       </UserContext.Provider>
 ...
@@ -158,4 +159,19 @@ export default MovieRow;
         <div>
             Movie Row {userContext ? userContext.currentUser.name : ""}
         </div>
+```
+> ```Login.jsx```
+```js
+import React, { useContext } from 'react';
+import UserContext from './userContext'
+
+function Login(props) {
+    const userContext = useContext(UserContext)
+
+    return (
+        <div>
+            <button onClick={() => userContext.onLoggedIn('username')}>Login</button>
+        </div>
+    );
+}
 ```
