@@ -187,7 +187,10 @@ CartContext.displayName = 'CartContext'
 
 export default CartContext; 
 ```
->js
+
+> ```app.jsx```
+
+```js
 ...
 import UserContext from './context/userContext';
 import CartContext from './context/cartContex'
@@ -207,7 +210,9 @@ import CartContext from './context/cartContex'
       </CartContext.Provider>
 ...
 ```
+
 > ```MovieRow.jsx```
+
 ```js
 import CartContext from './cartContex'
 
