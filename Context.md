@@ -1,5 +1,6 @@
 * [Context in Class Component](https://github.com/uniqcle/react/wiki/Context#context-in-class-component)
 * [Context in Functional Components](https://github.com/uniqcle/react/wiki/Context#context-in-functional-components)
+* [Updating the Context]()
 
 ### Context in Class Component
 
@@ -111,3 +112,5 @@ function MovieRow(props) {
 
 export default MovieRow;
 ```
+
+### Updating the Context
