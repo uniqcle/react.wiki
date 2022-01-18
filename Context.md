@@ -177,3 +177,46 @@ function Login(props) {
 }
 ```
 ### Consuming Multiple Contexts
+
+> ```cartContext.js```
+```js
+import React, { createContext } from 'react'
+
+const CartContext = React.createContext();
+CartContext.displayName = 'CartContext'
+
+export default CartContext; 
+```
+>js
+...
+import UserContext from './context/userContext';
+import CartContext from './context/cartContex'
+...
+  render() {
+    return (
+      <CartContext.Provider value={{ cart: [] }}>
+        <UserContext.Provider value={
+          //send object
+          { currentUser: this.state.currentUser, onLoggedIn: this.handleLoggedIn }
+        }>
+          <div>
+            <MoviePage />
+            <Login />
+          </div>
+        </UserContext.Provider>
+      </CartContext.Provider>
+...
+```
+> ```MovieRow.jsx```
+```js
+import CartContext from './cartContex'
+
+function MovieRow(props) {
+    const userContext = useContext(UserContext)
+    const cartContext = useContext(CartContext)
+ 
+    return (
+        <div>
+            Movie Row {userContext ? userContext.currentUser.name : ""}
+...
+```
