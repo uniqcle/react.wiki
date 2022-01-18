@@ -114,3 +114,48 @@ export default MovieRow;
 ```
 
 ### Updating the Context
+
+> ```app.js```
+
+```js
+  handleLoggedIn = (username) => {
+    console.log("Getting the user: " + username)
+    const user = { name: "Uniqcle" }
+    this.setState({ currentUser: user })
+  }
+
+  state = {
+    currentUser: { name: "Uniqcle" }
+  }
+
+  render() {
+    return (
+      <UserContext.Provider value={
+        //send object
+        { currentUser: this.state.currentUser, onLoggedIn: this.handleLoggedIn }
+      }>
+        <div>
+          <MoviePage />
+        </div>
+      </UserContext.Provider>
+...
+```
+> ```MovieList.jsx```
+```js
+...
+<UserContext.Consumer>
+    {userContext => (
+        <div>
+            Movie List {userContext.currentUser ? userContext.currentUser.name : ""}
+            <MovieRow />
+        </div>)}
+</UserContext.Consumer>
+...
+```
+> ```MovieRow.jsx```
+```js
+    return (
+        <div>
+            Movie Row {userContext ? userContext.currentUser.name : ""}
+        </div>
+```
