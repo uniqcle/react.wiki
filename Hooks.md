@@ -2,7 +2,7 @@
 * [```useEffect```](https://github.com/uniqcle/react/wiki/Hooks#useeffect)
 * [Custom Hooks](https://github.com/uniqcle/react/wiki/Hooks#custom-hooks)
 * [Fetching Data with Hooks](https://github.com/uniqcle/react/wiki/Hooks#fetching-data-with-hooks)
-* [```useRef```]()
+* [```useRef```](https://github.com/uniqcle/react/wiki/Hooks#useref)
 
 ### ```useState```
 
@@ -211,7 +211,7 @@ const MyInput = React.forwardRef((props, ref)=>{
 export default MyInput; 
 ```
 
-### ```React.createRef()```
+> ```React.createRef()```
 
 ```js
 import React from 'react'
