@@ -172,71 +172,30 @@ export default Users;
 
 ```App.js```
 ```js
-import React, {useState, useRef } from 'react'; 
+import React, { useState, useRef } from 'react'
 ...
-function App() {
- 
-  const [title, setTitle] = useState(''); 
+const bodyInputRef = useRef();
 
-  const addNewPost=(e)=>{
-     e.preventDefault()
-     console.log( title )
-     console.log(bodyInputRef.current.value)
+  const addNewPost = (e) => {
+    e.preventDefault();
+    console.log(bodyInputRef.current.value)
   }
-
-  const bodyInputRef = useRef(); 
 ...
 <MyInput
-          placeholder = "Описание..."
-          ref={bodyInputRef} 
-        />
-        <MyButton 
-          onClick={addNewPost}>
-          create post
-        </MyButton>
+          type="text"
+          ref={bodyInputRef}
 ...
 ```
 ```MyInput.jsx```
 ```js
-import React from 'react'
+import React from 'react';
 import classes from './MyInput.module.css'
 
-
-const MyInput = React.forwardRef((props, ref)=>{
+const MyInput = React.forwardRef((props, ref) => {
     return (
-        <input ref={ref} {...props} className={classes.my_input}/>
-    ); 
-})
+        <input ref={ref} {...props} className={classes.myInput} />
+    );
+});
 
-export default MyInput; 
-```
-
-> ```React.createRef()```
-
-```js
-import React from 'react'
-
-function App() {
-  let textInput = React.createRef(); 
-
-  const showInput = (e) =>{
-    //console.log(e.target)
-    console.log(textInput.current)
-  }
-
-  return (
-    <div className="App">
-
-        <section>
-          <input 
-          type="text" 
-          onChange={showInput}
-          ref={textInput}
-          />
-        </section>
-    </div>
-  );
-}
-
-export default App;
+export default MyInput;
 ```
