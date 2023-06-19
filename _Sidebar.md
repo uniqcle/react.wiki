@@ -1,5 +1,7 @@
-<details open>
-<summary>Main</summary>
+ * [basics](https://github.com/uniqcle/react/wiki/basics)
+
+<details>
+<summary>vidly</summary>
 
 * [Install/Config/Deploy](https://github.com/uniqcle/react/wiki/Installing-Configure-Deploy)
 * [Rendering](https://github.com/uniqcle/react/wiki/Rendering)
