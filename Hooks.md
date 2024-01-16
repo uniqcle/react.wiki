@@ -84,14 +84,15 @@ function MyComponent({ prop }) {
 
 ```js
     useEffect(() => {
-        document.title = `${name} has clicked ${count} times!`
+        console.log('effect')
+        document.title = `Slide: ${slide}`;
+
+        window.addEventListener('click', loggin)
 
         return () => {
-            // do something...
-            console.log('bye bye ')
+            window.removeEventListener("click", loggin);
         }
-    }, []);
-    //componentWillUnmount
+    }, [slide])
 ```
 
 ### ```Custom Hooks```
