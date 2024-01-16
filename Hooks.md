@@ -9,25 +9,33 @@
 ```js
 import React, { useState } from 'react';
 
-function Counter(props) {
+const calcValue = () => {
+    console.log('random')
 
-    // const array = useState(0)
-    // const count = array[0];
-    // const setState = array[1]
-
-    const [count, setCount] = useState(0)
-    const [name, setName] = useState('')
-
-    return (
-        <div>
-            <input type="text" onChange={e => setName(e.target.value)} />
-            {name} clicked {count} times
-            <button onClick={() => setCount(count + 1)}>Increase</button>
-        </div>
-    );
+    return Math.random() * (50 -1) + 1; 
 }
 
-export default Counter;
+const Slider = (props) => {
+
+    const [slide, setSlide] = useState(calcValue); 
+    const [autoplay, setAutoplay] = useState(false); 
+    //const [state, setState] = useState({slide: 0, autoplay: false})
+
+    function changeSlide(i) {
+        setSlide((slide) => slide + i);
+    }
+
+    function toggleAutoplay() {
+        setAutoplay(autoplay => !autoplay)
+    }
+
+    // function exampleChange() {
+    //     // здесь не объединение, а замещение без autoplay
+    //     setState(state => ({...state, slide: state.slide + 1}))
+    // }
+
+    return (
+        <Container>
 ```
 
 ### ```useEffect```
