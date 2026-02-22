@@ -1,4 +1,4 @@
- * [basics](https://github.com/uniqcle/react/wiki/basics)
+ * [Контролируемые поля ввода](https://github.com/uniqcle/react/wiki/Контролируемые-поля-ввода)
 
 <details>
 <summary>vidly</summary>
