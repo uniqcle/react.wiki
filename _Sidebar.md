@@ -1,5 +1,6 @@
  * [Контролируемые поля ввода](https://github.com/uniqcle/react/wiki/Контролируемые-поля-ввода)
  * [ContextAPI](https://github.com/uniqcle/react/wiki/ContextAPI)
+ * [React-router-dom](https://github.com/uniqcle/react/wiki/React‐router‐dom)
 
 <details>
 <summary>vidly</summary>
