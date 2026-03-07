@@ -1,4 +1,5 @@
  * [Контролируемые поля ввода](https://github.com/uniqcle/react/wiki/Контролируемые-поля-ввода)
+ * [ContextAPI](https://github.com/uniqcle/react/wiki/ContextAPI)
 
 <details>
 <summary>vidly</summary>
