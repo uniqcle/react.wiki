@@ -46,6 +46,7 @@ function App() {
                         <Route path="profile" element={<Profile />} />{" "}
                     </Route>
                 </Route>
+                <Route path="*" element={ <h1>Not Found</h1> } />
             </Routes>
         </BrowserRouter>
     );
