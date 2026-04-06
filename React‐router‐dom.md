@@ -1,11 +1,32 @@
+> ```index.css```
+
+```js
+/* Used by default with NavLink */ 
+.active{
+  color: yellow; 
+  text-decoration: none;
+}  
+
+/* ClassName */ 
+/* className={({ isActive }) => isActive ? 'activeLink' : 'inActiveLink'  }  */ 
+.activeLink{
+  color: yellow; 
+  text-decoration: none;
+}
+```
+
+
+
 > ```App.js```
 
 ```js
-import React from "react";
-// Импортируем инструменты из библиотеки
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./Layout";
 import Dashboard from "./Dashboard";
+import './App.css'
+import "./index.css";
+
 // 1. Создаем простые компоненты-страницы
 function Home() {
     return <h1>🏠 Главная страница</h1>;
@@ -55,6 +76,67 @@ function App() {
 export default App;
 ```
 
+> ```Menu```
+
+```js
+import {  NavLink, Link} from "react-router-dom";
+
+const Menu = () => {
+	return (
+		<>
+        <nav>
+            <NavLink to="/">Главная</NavLink>
+            <NavLink
+                className={({ isActive }) =>
+                    isActive ? "activeLink" : "inActiveLink"
+                }
+                to="about"
+            >
+                О нас
+            </NavLink>
+            <NavLink
+                style={({ isActive }) =>
+                    isActive ? { color: "lightyellow" } : {}
+                }
+                to="contact"
+            >
+                Контакты
+            </NavLink>
+            <Link to="dashboard">Dashboard</Link>
+        </nav>
+    </>
+	)
+};
+
+export default Menu;
+```
+
+> ```Layout```
+
+```js
+import { Outlet } from "react-router-dom";
+import Menu from './components/Menu.jsx';
+
+function Layout() {
+    return (
+        <div className="layout">
+            <header>
+                <h1>Мой Сайт</h1>
+                 <Menu/>
+            </header>
+
+            <main>
+                <Outlet />
+            </main>
+
+            <footer>© 2024 Все права защищены</footer>
+        </div>
+    );
+}
+
+export default Layout;
+```
+
 > ```Dashboard.js```
 
 ```js
@@ -76,38 +158,4 @@ function Dashboard() {
 }
 
 export default Dashboard; 
-```
-
-> ```Layout```
-
-```js
-// components/Layout.js
-import { Outlet, Link } from "react-router-dom";
-
-function Layout() {
-    return (
-        <div className="layout">
-          
-            <header>
-                <h1>Мой Сайт</h1>
-                <nav>
-                    <Link to="/">Главная</Link>
-                    <Link to="about">О нас</Link> 
-					<Link to="contact">Контакты</Link>
-					<Link to="dashboard">Dashboard</Link>
-                </nav>
-            </header>
-
-          
-            <main>
-                <Outlet />
-            </main>
-
-            
-            <footer>© 2024 Все права защищены</footer>
-        </div>
-    );
-}
-
-export default Layout;
 ```
