@@ -1,3 +1,9 @@
+Context — это сквозной канал данных внутри React-дерева.
+
+1. Создаёшь: ```createContext()```
+2. Раздаёшь: ```<Provider value={...}>```
+3. Читаешь: ```useContext()```
+
 ```js
 import React, { createContext, useContext, useState } from 'react';
 
