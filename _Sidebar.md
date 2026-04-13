@@ -61,7 +61,7 @@
 </details>
 
 <details>
-<summary>Redux</summary>
+<summary>Управление состоянием [Redux]</summary>
 
    - [basic](https://github.com/uniqcle/JavaScript/wiki/Basic-Redux)
    - [store](https://github.com/uniqcle/JavaScript/wiki/store.-redux)
