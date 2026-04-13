@@ -1,4 +1,4 @@
-### 📦 Шаг 1. Установка
+###  Шаг 1. Установка
 
 ```js
 npm install @reduxjs/toolkit react-redux
@@ -7,7 +7,7 @@ npm install @reduxjs/toolkit react-redux
 
 * ```react-redux``` — биндинги для React (хуки ```useSelector```, ```useDispatch```, компонент ```Provider```).
 
-### 🧩 Шаг 2. Создание Slice (Actions + Reducer)
+###  Шаг 2. Создание Slice (Actions + Reducer)
 
 В RTK не нужно писать Actions и Reducers вручную. ```createSlice``` генерирует их автоматически.
 
@@ -35,7 +35,7 @@ export const { increment, decrement, reset } = counterSlice.actions;
 export default counterSlice.reducer;
 ```
 
-### 🗄 Шаг 3. Создание Store
+###  Шаг 3. Создание Store
 
 > ```src/store/index.js```
 
@@ -63,7 +63,7 @@ export const store = configureStore({
 
 *  Включает проверку на случайные мутации в dev-режиме
 
-### 🔌 Шаг 4. Подключение Store к React-приложению
+###  Шаг 4. Подключение Store к React-приложению
 
 ```js
 import React from 'react';
@@ -81,7 +81,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 
 ```Provider``` делает Store доступным всему дереву компонентов через Context API.
 
-### 🖥 Шаг 5. Использование в компоненте
+###  Шаг 5. Использование в компоненте
 
 ```js
 import { useSelector, useDispatch } from 'react-redux';
