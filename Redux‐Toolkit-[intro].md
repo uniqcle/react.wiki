@@ -37,7 +37,7 @@ export default counterSlice.reducer;
 
 ### 🗄 Шаг 3. Создание Store
 
-```> src/store/index.js```
+> ```src/store/index.js```
 
 ```js
 import { configureStore } from '@reduxjs/toolkit';
