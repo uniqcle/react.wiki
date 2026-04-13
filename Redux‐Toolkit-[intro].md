@@ -62,3 +62,58 @@ export const store = configureStore({
 *  Добавляет redux-thunk для асинхронности
 
 *  Включает проверку на случайные мутации в dev-режиме
+
+### 🔌 Шаг 4. Подключение Store к React-приложению
+
+```js
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { Provider } from 'react-redux';
+import { store } from './store';
+import App from './App';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <Provider store={store}>
+    <App />
+  </Provider>
+);
+```
+
+```Provider``` делает Store доступным всему дереву компонентов через Context API.
+
+### 🖥 Шаг 5. Использование в компоненте
+
+```js
+import { useSelector, useDispatch } from 'react-redux';
+import { increment, decrement, reset } from '../features/counter/counterSlice';
+
+export default function Counter() {
+  // Читаем состояние
+  const count = useSelector((state) => state.counter.value);
+  // Получаем функцию dispatch
+  const dispatch = useDispatch();
+
+  return (
+    <div>
+      <h2>Счётчик: {count}</h2>
+      <button onClick={() => dispatch(increment())}>+</button>
+      <button onClick={() => dispatch(decrement())}>−</button>
+      <button onClick={() => dispatch(reset())}>Сброс</button>
+    </div>
+  );
+}
+```
+
+📁 Рекомендуемая структура проекта
+
+```
+src/
+├── features/
+│   └── counter/
+│       └── counterSlice.js
+├── store/
+│   └── index.js
+├── components/
+│   └── Counter.jsx
+└── App.jsx
+```
