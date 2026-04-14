@@ -59,18 +59,12 @@
 [```useContext```](https://github.com/uniqcle/JavaScript/wiki/useContext), [```useReducer```](https://github.com/uniqcle/JavaScript/wiki/useReducer), [```useFetch```](https://github.com/uniqcle/JavaScript/wiki/useFetch)
 
 </details>
-
-<details open>
-<summary>Управление состоянием Redux</summary>
-  
-- [Базовое понимание](https://github.com/uniqcle/react/wiki/Redux.-Базовое-понимание)
-
-
-</details>
+ 
 
 <details open>
 <summary>Управление состоянием Redux [RTK]</summary>
 
+   - [Базовое понимание](https://github.com/uniqcle/react/wiki/Redux.-Базовое-понимание)
    - [```install```](https://github.com/uniqcle/react/wiki/RTK-%5Binstall%5D), [```createSlice```](https://github.com/uniqcle/react/wiki/RTK.-createSlice), [```useSelector```](https://github.com/uniqcle/react/wiki/RTK‐useSelector)
    - [```createAction``` + ```createReducer```(ручная сборка) ](https://github.com/uniqcle/react/wiki/RTK.-createAction)
 
