@@ -69,7 +69,7 @@
 </details>
 
 <details open>
-<summary>Управление состоянием [RTK]</summary>
+<summary>Управление состоянием Redux [RTK]</summary>
 
    - [```install```](https://github.com/uniqcle/react/wiki/RTK-%5Binstall%5D), [```createSlice```](https://github.com/uniqcle/react/wiki/RTK.-createSlice), [```useSelector```](https://github.com/uniqcle/react/wiki/RTK‐useSelector)
    - [```createAction``` + ```createReducer```(ручная сборка) ](https://github.com/uniqcle/react/wiki/RTK.-createAction)
