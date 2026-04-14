@@ -63,7 +63,7 @@
 <details>
 <summary>Управление состоянием [Redux]</summary>
 
-   - [basic](https://github.com/uniqcle/JavaScript/wiki/Basic-Redux)
+   - [RTK install](https://github.com/uniqcle/react/wiki/RTK-%5Binstall%5D)
    - [store](https://github.com/uniqcle/JavaScript/wiki/store.-redux)
    - [toolkitRedux](https://github.com/uniqcle/JavaScript/wiki/reduxjs-toolkit)
    - [toolkitRedux Slice](https://github.com/uniqcle/JavaScript/wiki/toolkit-redux.-Slice)
