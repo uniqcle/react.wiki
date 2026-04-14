@@ -60,7 +60,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary>Управление состоянием [RTK]</summary>
 
    - [```install```](https://github.com/uniqcle/react/wiki/RTK-%5Binstall%5D), [```useSelector```](https://github.com/uniqcle/react/wiki/RTK‐useSelector)
