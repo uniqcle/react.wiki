@@ -1,5 +1,5 @@
  * [Контролируемые поля ввода](https://github.com/uniqcle/react/wiki/Контролируемые-поля-ввода)
- * [ContextAPI](https://github.com/uniqcle/react/wiki/ContextAPI)
+ * [ContextAPI](https://github.com/uniqcle/react/wiki/ContextAPI), [```useContext```](https://github.com/uniqcle/JavaScript/wiki/useContext)
  * [React-router-dom](https://github.com/uniqcle/react/wiki/React‐router‐dom)
  * [Styled Component](https://github.com/uniqcle/JavaScript/wiki/React-Styled-Component)
  * [```PropTypes```](https://github.com/uniqcle/JavaScript/wiki/PropTypes,-Prop-Children#props-types), [```props.children```](https://github.com/uniqcle/JavaScript/wiki/PropTypes,-Prop-Children#props-children)
@@ -24,7 +24,7 @@
 
 [```useState```](https://github.com/uniqcle/JavaScript/wiki/useState), [```useEffect```](https://github.com/uniqcle/JavaScript/wiki/useEffect), [```useCallback```](https://github.com/uniqcle/JavaScript/wiki/useCallback), [```useMemo```](https://github.com/uniqcle/JavaScript/wiki/useMemo), 
 [```useRef```](https://github.com/uniqcle/JavaScript/wiki/useRef), [```useCustomHook```](https://github.com/uniqcle/JavaScript/wiki/useCustomHook), 
-[```useContext```](https://github.com/uniqcle/JavaScript/wiki/useContext), [```useReducer```](https://github.com/uniqcle/JavaScript/wiki/useReducer), [```useFetch```](https://github.com/uniqcle/JavaScript/wiki/useFetch)
+, [```useReducer```](https://github.com/uniqcle/JavaScript/wiki/useReducer), [```useFetch```](https://github.com/uniqcle/JavaScript/wiki/useFetch)
 
 </details>
  
