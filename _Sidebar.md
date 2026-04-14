@@ -37,6 +37,7 @@
    - [```createAction``` + ```createReducer```(ручная сборка) ](https://github.com/uniqcle/react/wiki/RTK.-createAction)
    - [```createAsyncThunk```](https://github.com/uniqcle/react/wiki/RTK.-createAsyncThunk)
 
+</details>
 
 <details> 
 <summary> redux by Mosh </summary> 
@@ -52,6 +53,7 @@
 
 </details> 
 
+<details>
 <summary>vidly app by Mosh</summary>
 
 * [Install/Config/Deploy](https://github.com/uniqcle/react/wiki/Installing-Configure-Deploy)
