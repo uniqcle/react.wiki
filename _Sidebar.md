@@ -1,4 +1,4 @@
- * [Контролируемые поля ввода](https://github.com/uniqcle/react/wiki/Контролируемые-поля-ввода)
+ * [Контролируемые поля ввода](https://github.com/uniqcle/react/wiki/Контролируемые-поля-ввода), [```useState```](https://github.com/uniqcle/JavaScript/wiki/useState)
  * [ContextAPI](https://github.com/uniqcle/react/wiki/ContextAPI), [```useContext```](https://github.com/uniqcle/JavaScript/wiki/useContext)
  * [React-router-dom](https://github.com/uniqcle/react/wiki/React‐router‐dom)
  * [Styled Component](https://github.com/uniqcle/JavaScript/wiki/React-Styled-Component)
@@ -22,7 +22,7 @@
 <details>
 <summary> Hooks </summary>
 
-[```useState```](https://github.com/uniqcle/JavaScript/wiki/useState), [```useEffect```](https://github.com/uniqcle/JavaScript/wiki/useEffect), [```useCallback```](https://github.com/uniqcle/JavaScript/wiki/useCallback), [```useMemo```](https://github.com/uniqcle/JavaScript/wiki/useMemo), 
+, [```useEffect```](https://github.com/uniqcle/JavaScript/wiki/useEffect), [```useCallback```](https://github.com/uniqcle/JavaScript/wiki/useCallback), [```useMemo```](https://github.com/uniqcle/JavaScript/wiki/useMemo), 
 [```useRef```](https://github.com/uniqcle/JavaScript/wiki/useRef), [```useCustomHook```](https://github.com/uniqcle/JavaScript/wiki/useCustomHook), 
 , [```useReducer```](https://github.com/uniqcle/JavaScript/wiki/useReducer), [```useFetch```](https://github.com/uniqcle/JavaScript/wiki/useFetch)
 
