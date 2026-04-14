@@ -22,3 +22,34 @@ dispatch(fetchUsers())
 //    → Redux видит этот action и вызывает ТВОЙ обработчик из builder
 //    → state.list обновляется
 ```
+
+### Полный пример с ```builder```
+
+```js
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
+
+export const fetchUsers = createAsyncThunk('users/fetch', async () => {
+  const res = await fetch('/api/users')
+  return res.json()
+})
+
+const usersSlice = createSlice({
+  name: 'users',
+  initialState: { list: [], loading: false, error: null },
+  reducers: {},
+  extraReducers: (builder) => {  // ← builder приходит сюда
+    builder
+      .addCase(fetchUsers.pending, (state) => {
+        state.loading = true
+      })
+      .addCase(fetchUsers.fulfilled, (state, action) => {
+        state.loading = false
+        state.list = action.payload
+      })
+      .addCase(fetchUsers.rejected, (state, action) => {
+        state.loading = false
+        state.error = action.error.message
+      })
+  }
+})
+```
