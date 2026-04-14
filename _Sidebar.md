@@ -61,6 +61,14 @@
 </details>
 
 <details open>
+<summary>Управление состоянием Redux</summary>
+  
+- [Базовое понимание](https://github.com/uniqcle/react/wiki/Redux.-Базовое-понимание)
+
+
+</details>
+
+<details open>
 <summary>Управление состоянием [RTK]</summary>
 
    - [```install```](https://github.com/uniqcle/react/wiki/RTK-%5Binstall%5D), [```useSelector```](https://github.com/uniqcle/react/wiki/RTK‐useSelector)
