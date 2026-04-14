@@ -1,4 +1,5 @@
  * [Контролируемые поля ввода](https://github.com/uniqcle/react/wiki/Контролируемые-поля-ввода), [```useState```](https://github.com/uniqcle/JavaScript/wiki/useState)
+ * [```useEffect```](https://github.com/uniqcle/react/wiki/useEffect)
  * [ContextAPI](https://github.com/uniqcle/react/wiki/ContextAPI), [```useContext```](https://github.com/uniqcle/JavaScript/wiki/useContext)
  * [React-router-dom](https://github.com/uniqcle/react/wiki/React‐router‐dom)
  * [Styled Component](https://github.com/uniqcle/JavaScript/wiki/React-Styled-Component)
