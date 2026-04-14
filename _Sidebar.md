@@ -73,7 +73,7 @@
 
    - [```install```](https://github.com/uniqcle/react/wiki/RTK-%5Binstall%5D), [```createSlice```](https://github.com/uniqcle/react/wiki/RTK.-createSlice), [```useSelector```](https://github.com/uniqcle/react/wiki/RTK‐useSelector)
    - [```createAction``` + ```createReducer```(ручная сборка) ](https://github.com/uniqcle/react/wiki/RTK.-createAction)
-   - [toolkitRedux Slice](https://github.com/uniqcle/JavaScript/wiki/toolkit-redux.-Slice)
+
 
 <details> 
 <summary> redux by Mosh </summary> 
