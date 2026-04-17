@@ -53,3 +53,72 @@ const usersSlice = createSlice({
   }
 })
 ```
+
+### ⏱ Жизненный цикл ```createAsyncThunk``` (строго по порядку)
+
+Когда ты делаешь ```dispatch(fetchUser(42))```, происходит ровно это:
+
+```js
+0ms   → dispatch({ type: 'pending',   payload: undefined, meta: { arg: 42 } })
+...   → ждём fetch()...
+500ms → dispatch({ type: 'fulfilled', payload: {id: 1, name: 'Ivan'}, meta: { arg: 42 } })
+ИЛИ
+500ms → dispatch({ type: 'rejected',  error: { message: '...' }, meta: { arg: 42 } })
+```
+
+📦 Как правильно обработать все 3 состояния в ```builder```
+
+```js
+extraReducers: (builder) => {
+  builder
+    // 🔹 1. PENDING: Запрос начался
+    .addCase(fetchUser.pending, (state, action) => {
+      state.loading = true;
+      state.error = null;
+      
+      // 📥 Твои входные данные лежат тут:
+      const userId = action.meta.arg; 
+      console.log('Начинаем загрузку пользователя:', userId);
+    })
+
+    // 🔹 2. FULFILLED: Запрос завершился успешно
+    .addCase(fetchUser.fulfilled, (state, action) => {
+      state.loading = false;
+      state.user = action.payload; // ← вот твой return из async-функции
+    })
+
+    // 🔹 3. REJECTED: Произошла ошибка
+    .addCase(fetchUser.rejected, (state, action) => {
+      state.loading = false;
+      // Если использовал rejectWithValue → данные в action.payload
+      // Если обычный throw/error → в action.error.message
+      state.error = action.payload?.message || action.error.message;
+    });
+}
+```
+
+#### ❓ "А если мне нужно передать какие-то данные именно в pending?"
+
+Ты не можешь положить туда результат fetch (его ещё нет), но у тебя есть два рабочих способа передать дополнительные данные:
+
+✅ **Способ 1: Использовать meta.arg (рекомендуется)**
+
+Всё, что ты кладёшь в ```dispatch(fetchUser(...))```, автоматически попадает в ```action.meta.arg``` во всех трёх экшенах.
+
+```js
+// Вызываешь с объектом:
+dispatch(fetchUser({ id: 42, showNotifications: true }));
+
+// В pending получаешь:
+.addCase(fetchUser.pending, (state, action) => {
+  state.loading = true;
+  state.showNotifications = action.meta.arg.showNotifications; // ✅
+});
+```
+
+✅ **Способ 2: Отдельный обычный экшен ДО thunk**
+
+```js
+dispatch(setPendingConfig({ source: 'profile-page' }));
+dispatch(fetchUser(42));
+```
