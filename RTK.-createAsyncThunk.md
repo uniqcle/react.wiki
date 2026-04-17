@@ -122,3 +122,64 @@ dispatch(fetchUser({ id: 42, showNotifications: true }));
 dispatch(setPendingConfig({ source: 'profile-page' }));
 dispatch(fetchUser(42));
 ```
+
+### createAsyncThunk создает actions автоматически
+
+```js
+// Ты пишешь это:
+const fetchUsers = createAsyncThunk('users/fetch', async () => {
+  const response = await fetch('/api/users');
+  return response.json();
+});
+
+// А createAsyncThunk за тебя создает ЭТИ actions:
+console.log(fetchUsers.pending());   // { type: 'users/fetch/pending' }
+console.log(fetchUsers.fulfilled([{id: 1}])); // { type: 'users/fetch/fulfilled', payload: [{id: 1}] }
+console.log(fetchUsers.rejected('Error'));    // { type: 'users/fetch/rejected', error: { message: 'Error' } }
+```
+
+### И эти ```actions``` обрабатываются в ```extraReducers```
+
+```js
+const usersSlice = createSlice({
+  name: 'users',
+  initialState: { list: [], status: 'idle' },
+  reducers: {}, // обычные actions
+  extraReducers: (builder) => {
+    // Вот здесь мы "ловимо" те actions, которые createAsyncThunk создал
+    builder
+      .addCase(fetchUsers.pending, (state) => {
+        // Этот reducer сработает на экшен { type: 'users/fetch/pending' }
+        state.status = 'loading';
+      })
+      .addCase(fetchUsers.fulfilled, (state, action) => {
+        // Этот reducer сработает на экшен { type: 'users/fetch/fulfilled', payload: [...] }
+        state.status = 'success';
+        state.list = action.payload;
+      })
+      .addCase(fetchUsers.rejected, (state, action) => {
+        // Этот reducer сработает на экшен { type: 'users/fetch/rejected', error: {...} }
+        state.status = 'error';
+        state.error = action.error.message;
+      });
+  }
+});
+```
+
+### Полный цикл (что происходит по шагам)
+
+```js
+// 1. Ты диспатчишь thunk
+dispatch(fetchUsers());
+
+// 2. createAsyncThunk внутри себя автоматически диспатчит:
+dispatch(fetchUsers.pending()); // <- action, который создал createAsyncThunk
+
+// 3. Выполняется твой асинхронный код
+const data = await fetch('/api/users'); // получили данные
+
+// 4. Когда промис завершился успешно — createAsyncThunk диспатчит:
+dispatch(fetchUsers.fulfilled(data)); // <- action, который создал createAsyncThunk
+
+// 5. extraReducers "слушает" эти action и обновляет state
+```
