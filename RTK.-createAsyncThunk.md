@@ -54,6 +54,22 @@ console.log(fetchUsers.rejected('Error'));    // { type: 'users/fetch/rejected',
 // 3. В компоненте вызываешь
 dispatch(fetchUsers(42))
 
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchUser } from './usersSlice';
+
+function Profile() {
+  const dispatch = useDispatch();
+  const { data, loading, error } = useSelector(state => state.users);
+
+  useEffect(() => {
+    dispatch(fetchUser(42)); // 🚀 Всё остальное делает RTK
+  }, [dispatch]);
+
+  if (loading) return <p>Загрузка...</p>;
+  if (error) return <p>Ошибка: {error}</p>;
+  return <div>{data?.name}</div>;
+}
+
 // 4. Что происходит внутри:
 //    fetchUsers() возвращает Promise
 //    → автоматически диспатчится fetchUsers.pending
