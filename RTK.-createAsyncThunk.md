@@ -9,6 +9,11 @@ export const fetchUser = createAsyncThunk(
   }
 );
 
+// А createAsyncThunk за тебя создает ЭТИ actions:
+console.log(fetchUsers.pending());   // { type: 'users/fetch/pending' }
+console.log(fetchUsers.fulfilled([{id: 1}])); // { type: 'users/fetch/fulfilled', payload: [{id: 1}] }
+console.log(fetchUsers.rejected('Error'));    // { type: 'users/fetch/rejected', error: { message: 'Error' } }
+
 // 2. В слайсе через builder регистрируешь обработчики
 import { createSlice } from '@reduxjs/toolkit';
 
@@ -45,11 +50,6 @@ const usersSlice = createSlice({
       });
   }
 });
-
-// А createAsyncThunk за тебя создает ЭТИ actions:
-console.log(fetchUsers.pending());   // { type: 'users/fetch/pending' }
-console.log(fetchUsers.fulfilled([{id: 1}])); // { type: 'users/fetch/fulfilled', payload: [{id: 1}] }
-console.log(fetchUsers.rejected('Error'));    // { type: 'users/fetch/rejected', error: { message: 'Error' } }
 
 // 3. В компоненте вызываешь
 dispatch(fetchUsers(42))
