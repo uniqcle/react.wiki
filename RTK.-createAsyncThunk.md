@@ -1,18 +1,46 @@
 ```js
 // 1. Ты создаешь асинхронное действие
-const fetchUsers = createAsyncThunk('users/fetch', async () => {
-  return await fetch('/api/users').then(r => r.json())
-})
+export const fetchUser = createAsyncThunk(
+  'users/fetchById',                     // 1️⃣ Префикс для типов
+  async (userId, { rejectWithValue }) => { // 2️⃣ Твоя async-логика
+    const res = await fetch(`/api/${userId}`);
+    if (!res.ok) return rejectWithValue('Ошибка API');
+    return res.json(); // 🔹 return → автоматически попадает в action.payload
+  }
+);
 
 // 2. В слайсе через builder регистрируешь обработчики
-extraReducers: (builder) => {
-  builder.addCase(fetchUsers.fulfilled, (state, action) => {
-    state.list = action.payload  // ← обработчик
-  })
-}
+import { createSlice } from '@reduxjs/toolkit';
+
+const usersSlice = createSlice({
+  name: 'users',
+  initialState: { data: null, loading: false, error: null },
+  reducers: { /* синхронные экшены */ },
+  
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchUser.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchUser.fulfilled, (state, action) => {
+        state.loading = false;
+        state.data = action.payload; // ← твой return
+      })
+      .addCase(fetchUser.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || action.error.message;
+      });
+  }
+});
+
+// А createAsyncThunk за тебя создает ЭТИ actions:
+console.log(fetchUsers.pending());   // { type: 'users/fetch/pending' }
+console.log(fetchUsers.fulfilled([{id: 1}])); // { type: 'users/fetch/fulfilled', payload: [{id: 1}] }
+console.log(fetchUsers.rejected('Error'));    // { type: 'users/fetch/rejected', error: { message: 'Error' } }
 
 // 3. В компоненте вызываешь
-dispatch(fetchUsers())
+dispatch(fetchUsers(42))
 
 // 4. Что происходит внутри:
 //    fetchUsers() возвращает Promise
@@ -23,36 +51,6 @@ dispatch(fetchUsers())
 //    → state.list обновляется
 ```
 
-### Полный пример с ```builder```
-
-```js
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
-
-export const fetchUsers = createAsyncThunk('users/fetch', async () => {
-  const res = await fetch('/api/users')
-  return res.json()
-})
-
-const usersSlice = createSlice({
-  name: 'users',
-  initialState: { list: [], loading: false, error: null },
-  reducers: {},
-  extraReducers: (builder) => {  // ← builder приходит сюда
-    builder
-      .addCase(fetchUsers.pending, (state) => {
-        state.loading = true
-      })
-      .addCase(fetchUsers.fulfilled, (state, action) => {
-        state.loading = false
-        state.list = action.payload
-      })
-      .addCase(fetchUsers.rejected, (state, action) => {
-        state.loading = false
-        state.error = action.error.message
-      })
-  }
-})
-```
 
 ### ⏱ Жизненный цикл ```createAsyncThunk``` (строго по порядку)
 
@@ -123,20 +121,6 @@ dispatch(setPendingConfig({ source: 'profile-page' }));
 dispatch(fetchUser(42));
 ```
 
-### createAsyncThunk создает actions автоматически
-
-```js
-// Ты пишешь это:
-const fetchUsers = createAsyncThunk('users/fetch', async () => {
-  const response = await fetch('/api/users');
-  return response.json();
-});
-
-// А createAsyncThunk за тебя создает ЭТИ actions:
-console.log(fetchUsers.pending());   // { type: 'users/fetch/pending' }
-console.log(fetchUsers.fulfilled([{id: 1}])); // { type: 'users/fetch/fulfilled', payload: [{id: 1}] }
-console.log(fetchUsers.rejected('Error'));    // { type: 'users/fetch/rejected', error: { message: 'Error' } }
-```
 
 ### И эти ```actions``` обрабатываются в ```extraReducers```
 
