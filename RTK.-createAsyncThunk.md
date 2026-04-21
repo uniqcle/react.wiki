@@ -18,18 +18,30 @@ const usersSlice = createSlice({
   reducers: { /* синхронные экшены */ },
   
   extraReducers: (builder) => {
+  // Вот здесь мы "ловимо" те actions, которые createAsyncThunk создал
     builder
+        // 🔹 1. PENDING: Запрос начался
+       // Этот reducer сработает на экшен { type: 'users/fetch/pending' }
       .addCase(fetchUser.pending, (state) => {
         state.loading = true;
         state.error = null;
+       // 📥 Твои входные данные лежат тут:
+      const userId = action.meta.arg; 
+      console.log('Начинаем загрузку пользователя:', userId);
       })
+        // 🔹 2. FULFILLED: Запрос завершился успешно
+       // Этот reducer сработает на экшен { type: 'users/fetch/fulfilled', payload: [...] }
       .addCase(fetchUser.fulfilled, (state, action) => {
         state.loading = false;
-        state.data = action.payload; // ← твой return
+        state.data = action.payload; // // ← вот твой return из async-функции
       })
+        // 🔹 3. REJECTED: Произошла ошибка
+       // Этот reducer сработает на экшен { type: 'users/fetch/rejected', error: {...} }
       .addCase(fetchUser.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload || action.error.message;
+      // Если использовал rejectWithValue → данные в action.payload
+      // Если обычный throw/error → в action.error.message
+      state.error = action.payload?.message || action.error.message;
       });
   }
 });
@@ -64,36 +76,8 @@ dispatch(fetchUsers(42))
 500ms → dispatch({ type: 'rejected',  error: { message: '...' }, meta: { arg: 42 } })
 ```
 
-📦 Как правильно обработать все 3 состояния в ```builder```
-
-```js
-extraReducers: (builder) => {
-  builder
-    // 🔹 1. PENDING: Запрос начался
-    .addCase(fetchUser.pending, (state, action) => {
-      state.loading = true;
-      state.error = null;
-      
-      // 📥 Твои входные данные лежат тут:
-      const userId = action.meta.arg; 
-      console.log('Начинаем загрузку пользователя:', userId);
-    })
-
-    // 🔹 2. FULFILLED: Запрос завершился успешно
-    .addCase(fetchUser.fulfilled, (state, action) => {
-      state.loading = false;
-      state.user = action.payload; // ← вот твой return из async-функции
-    })
-
-    // 🔹 3. REJECTED: Произошла ошибка
-    .addCase(fetchUser.rejected, (state, action) => {
-      state.loading = false;
-      // Если использовал rejectWithValue → данные в action.payload
-      // Если обычный throw/error → в action.error.message
-      state.error = action.payload?.message || action.error.message;
-    });
-}
-```
+ 
+ 
 
 #### ❓ "А если мне нужно передать какие-то данные именно в pending?"
 
@@ -122,33 +106,6 @@ dispatch(fetchUser(42));
 ```
 
 
-### И эти ```actions``` обрабатываются в ```extraReducers```
-
-```js
-const usersSlice = createSlice({
-  name: 'users',
-  initialState: { list: [], status: 'idle' },
-  reducers: {}, // обычные actions
-  extraReducers: (builder) => {
-    // Вот здесь мы "ловимо" те actions, которые createAsyncThunk создал
-    builder
-      .addCase(fetchUsers.pending, (state) => {
-        // Этот reducer сработает на экшен { type: 'users/fetch/pending' }
-        state.status = 'loading';
-      })
-      .addCase(fetchUsers.fulfilled, (state, action) => {
-        // Этот reducer сработает на экшен { type: 'users/fetch/fulfilled', payload: [...] }
-        state.status = 'success';
-        state.list = action.payload;
-      })
-      .addCase(fetchUsers.rejected, (state, action) => {
-        // Этот reducer сработает на экшен { type: 'users/fetch/rejected', error: {...} }
-        state.status = 'error';
-        state.error = action.error.message;
-      });
-  }
-});
-```
 
 ### Полный цикл (что происходит по шагам)
 
