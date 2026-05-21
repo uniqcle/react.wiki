@@ -1,7 +1,7 @@
 ```js
 // 1. Ты создаешь асинхронное действие
 export const fetchUser = createAsyncThunk(
-  'users/fetchById',                     // 1️⃣ Префикс для типов
+  'users/fetchUser',                     // 1️⃣ Префикс для типов
   async (userId, { rejectWithValue }) => { // 2️⃣ Твоя async-логика
     const res = await fetch(`/api/${userId}`);
     if (!res.ok) return rejectWithValue('Ошибка API');
