@@ -89,6 +89,46 @@ root.render(
 
 Файл ```App.js```:
 
+```js
+import React from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+// Импортируем наши "записки" (экшены) из слайса
+import { deposit, withdraw } from './walletSlice'; 
 
+function App() {
+  // 1. Читаем состояние. 
+  // state.wallet.balance означает: зайди в хранилище (state), 
+  // найди слайс 'wallet' (из шага 2) и возьми поле 'balance'
+  const balance = useSelector((state) => state.wallet.balance);
+  
+  // 2. Получаем функцию dispatch, чтобы отправлять действия
+  const dispatch = useDispatch();
 
+  return (
+    <div style={{ padding: '20px' }}>
+      <h1>Твой баланс: {balance} руб.</h1>
+      
+      <button onClick={() => dispatch(deposit(100))}>
+        Пополнить на 100 ₽
+      </button>
+      
+      <button onClick={() => dispatch(withdraw(50))}>
+        Снять 50 ₽
+      </button>
+    </div>
+  );
+}
+
+export default App;
+```
+
+**Как это работает вместе (по шагам):**
+
+* Пользователь нажимает кнопку "Пополнить на 100 ₽".
+* Срабатывает onClick, который вызывает dispatch(deposit(100)).
+* dispatch берет объект действия { type: 'wallet/deposit', payload: 100 } и отдает его в Store.
+* Store передает это действие в Reducer (walletReducer).
+* Reducer смотрит на type, понимает, что это deposit, берет текущий balance (например, 0), прибавляет payload (100) и возвращает новое состояние { balance: 100 }.
+* Store сохраняет новое состояние.
+* React (благодаря useSelector) понимает, что данные изменились, и автоматически перерисовывает компонент <App>, показывая новый баланс.
 
