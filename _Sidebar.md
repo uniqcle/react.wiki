@@ -34,7 +34,7 @@
 <details open>
 <summary>Управление состоянием Redux [RTK]</summary>
 
-   - [Базовое понимание](https://github.com/uniqcle/react/wiki/Redux.-Базовое-понимание)
+   - [Базовое понимание](https://github.com/uniqcle/react/wiki/Redux.-Базовое-понимание), [```RTK```](https://github.com/uniqcle/react/wiki/Redux-Toolkit-(RTK))
    - [```install```](https://github.com/uniqcle/react/wiki/RTK-%5Binstall%5D), [```createSlice```](https://github.com/uniqcle/react/wiki/RTK.-createSlice), [```useSelector```](https://github.com/uniqcle/react/wiki/RTK‐useSelector)
    - [```createAction``` + ```createReducer```(ручная сборка) ](https://github.com/uniqcle/react/wiki/RTK.-createAction)
    - [```createAsyncThunk```](https://github.com/uniqcle/react/wiki/RTK.-createAsyncThunk)
