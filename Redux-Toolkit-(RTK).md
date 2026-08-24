@@ -39,3 +39,56 @@ export const { deposit, withdraw } = walletSlice.actions;
 export default walletSlice.reducer;
 ```
 
+**Шаг 2. Собираем "Кошельки" в одно "Хранилище" (Store)**
+
+Теперь нужно создать главный объект, который будет хранить все наши слайсы.
+
+Файл ```store.js```:
+
+```js
+import { configureStore } from '@reduxjs/toolkit';
+import walletReducer from './walletSlice'; // Импортируем нашего работника
+
+export const store = configureStore({
+  reducer: {
+    // Регистрируем слайс. Ключ 'wallet' — это то имя, по которому мы будем к нему обращаться
+    wallet: walletReducer, 
+    // Сюда можно добавить другие слайсы: user: userReducer, cart: cartReducer и т.д.
+  },
+});
+```
+
+**Шаг 3. Подключаем Хранилище к React**
+
+Чтобы все компоненты React могли "видеть" наш Redux, нужно обернуть приложение в специальный ```<Provider>```.
+
+Файл ```index.js``` (точка входа):
+
+```js
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { Provider } from 'react-redux'; // Import из пакета react-redux
+import { store } from './store';
+import App from './App';
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  // Оборачиваем всё приложение в Provider и передаем ему наше хранилище
+  <Provider store={store}>
+    <App />
+  </Provider>
+);
+```
+
+**Шаг 4. Используем в компонентах!**
+
+Теперь в любом компоненте мы можем использовать два главных хука из ```react-redux```:
+
+* ```useSelector``` — чтобы читать данные из хранилища.
+* ```useDispatch``` — чтобы отправлять действия (менять данные).
+
+Файл ```App.js```:
+
+
+
+
